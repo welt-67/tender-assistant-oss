@@ -2,7 +2,9 @@ package extract_test
 
 import (
 	"context"
+	"math"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -112,5 +114,46 @@ func TestValidateFlagsQuoteNotOnPage(t *testing.T) {
 func TestValidateRejectsNonJSON(t *testing.T) {
 	if _, err := extract.Validate("not json", nil); err == nil {
 		t.Fatal("want error")
+	}
+}
+
+func TestValidateConfidence(t *testing.T) {
+	pages := []extract.Page{{Number: 1, Text: "Bindefrist: 31.03.2027"}}
+	cases := []struct {
+		name       string
+		page       int
+		quote      string
+		confidence string
+		want       float64
+		review     bool
+	}{
+		{"at review threshold", 1, "Bindefrist", "0.75", 0.75, false},
+		{"just below threshold", 1, "Bindefrist", "0.7499", 0.7499, true},
+		{"full confidence kept", 1, "Bindefrist", "1", 1, false},
+		{"above one is reset", 1, "Bindefrist", "1.2", 0.5, true},
+		{"zero is reset", 1, "Bindefrist", "0", 0.5, true},
+		{"negative is reset", 1, "Bindefrist", "-0.3", 0.5, true},
+		{"quote on another page is halved", 2, "Bindefrist", "1", 0.5, true},
+		{"quote missing from page is halved", 1, "Zuschlagsfrist", "0.9", 0.45, true},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			out := `{"facts":[{"kind":"deadline_binding","page":` + strconv.Itoa(c.page) + `,"quote":"` + c.quote + `","confidence":` + c.confidence + `}]}`
+			facts, err := extract.Validate(out, pages)
+			if err != nil || len(facts) != 1 {
+				t.Fatalf("%v %+v", err, facts)
+			}
+			f := facts[0]
+			if math.Abs(f.Confidence-c.want) > 1e-9 || f.NeedsReview != c.review {
+				t.Fatalf("confidence %v review %v, want %v %v", f.Confidence, f.NeedsReview, c.want, c.review)
+			}
+			if f.Value == nil {
+				t.Fatal("missing value must become an empty object")
+			}
+		})
+	}
+	facts, err := extract.Validate(`{"facts":[{"kind":"deadline_binding","page":1,"quote":"","confidence":1}]}`, pages)
+	if err != nil || len(facts) != 0 {
+		t.Fatalf("a fact without a quote must be dropped: %+v %v", facts, err)
 	}
 }

@@ -15,3 +15,8 @@ LGTM, contract-first APIs, one Expo client. Never push to `main`; open draft PRs
 - Observability (`docs/specs/observability.md`): every state change emits a signal via `signals.Emit` in the same
   transaction; every external call or agent step gets a span; loops, queues and models get outcome counters and
   duration histograms in the package's `telemetry.go`. Log with `slog.*Context`.
+- Tests (`docs/specs/testing.md`): agents only add tests. Changing, deleting, renaming or skipping an existing test,
+  fixture or testdata file, or touching CI, the gate scripts or this file, needs the owner's label
+  `tests-change-approved`; never add that label yourself. New code needs ≥80% covered changed lines and tests that
+  catch ≥80% of injected bugs (mutation testing on changed Go code). Check locally with
+  `scripts/coverage-gate.sh go|mutation|sidecar|web` and `scripts/test-guard.sh`.

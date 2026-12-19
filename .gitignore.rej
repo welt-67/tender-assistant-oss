@@ -1,0 +1,6 @@
+diff a/.gitignore b/.gitignore	(rejected hunks)
+@@ -5,3 +5,4 @@
+ .pytest_cache/
+ .env
+ /build/
++.coverage
