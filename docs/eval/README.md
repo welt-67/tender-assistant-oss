@@ -30,9 +30,7 @@ as a real certificate. Built-in traps, each answered in `expected.json`:
 ## Run it unattended (agent or CI)
 
 ```sh
-pip install -r sidecar/requirements-dev.txt   # reportlab + python-docx for the generator
-docker compose up -d postgres sidecar          # or a local Postgres + `uvicorn app.main:app --port 8001` in sidecar/
-make eval                                      # mock LLM
+make eval                                      # mock LLM; needs only Docker (generator and evalflow run in the tools container)
 LLM_PROVIDER=openai make eval                  # real model, key from OPENAI_API_KEY (.env)
 ```
 

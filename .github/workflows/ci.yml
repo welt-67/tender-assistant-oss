@@ -81,3 +81,17 @@ jobs:
       - name: Generated client types are up to date
         run: cd web && npm run generate && git diff --exit-code src/api/schema.d.ts
       - run: cd web && EXPO_OFFLINE=1 npx expo export --platform web
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Playwright clicks through the app on a throwaway stack with the mock AI
+        run: make test-browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          if-no-files-found: ignore

@@ -9,7 +9,9 @@ them and prepare their bids. It prepares; the user decides and submits on the po
 
 ## Run it locally
 
-Needs Docker with Compose (Docker Desktop on macOS, Intel or Apple Silicon; all images are multi-arch).
+Needs only Docker with Compose (Docker Desktop on macOS, Intel or Apple Silicon; all images are multi-arch).
+Every `make` target that runs the app, the eval or the browser tests works without Go, Python or Node on your
+machine; they run in containers.
 If a local Postgres already uses port 5432 (common with Homebrew or Postgres.app), run `POSTGRES_PORT=5433 make up`.
 
 ```sh
@@ -102,6 +104,16 @@ every `NRW_MIN_INTERVAL` (default `6h`); a failing marketplace is retried and th
 `go run ./cmd/tender ingest` runs one import by hand.
 
 ### Tests
+
+With only Docker installed:
+
+```sh
+make test-docker   # Go, sidecar and web tests inside containers
+make test-browser  # Playwright clicks through the app in Chromium (desktop + phone) on a throwaway stack, mock AI
+make tools-shell   # a shell with Go, Python and the test tools, repo mounted at /src
+```
+
+With Go, Python and Node installed:
 
 ```sh
 make test       # Go unit tests, sidecar pytest, web i18n check + typecheck

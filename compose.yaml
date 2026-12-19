@@ -137,7 +137,28 @@ services:
       - ./dev/sources:/seed:ro
       - nfs-export:/export
 
+  tools:
+    build: { context: ., dockerfile: deploy/tools/Dockerfile }
+    image: tender-assistant-tools:dev
+    profiles: [tools]
+    working_dir: /src
+    environment:
+      TEST_DATABASE_URL: postgres://tender:tender@postgres:5432/tender_test?sslmode=disable
+      EVAL_DATABASE_URL: postgres://tender:tender@postgres:5432/tender_test?sslmode=disable
+      SIDECAR_URL: http://sidecar:8001
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GOFLAGS: -buildvcs=false
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+      - gocache:/root/.cache/go-build
+
 volumes:
   pgdata:
+  gomod:
+  gocache:
   files:
   nfs-export:
