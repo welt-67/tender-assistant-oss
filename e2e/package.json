@@ -1,0 +1,14 @@
+{
+  "name": "tender-assistant-e2e",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}

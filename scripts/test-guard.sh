@@ -4,8 +4,8 @@ set -euo pipefail
 base=${1:-origin/main}
 cd "$(git rev-parse --show-toplevel)"
 
-append_only='(_test\.go$|^sidecar/tests/|^web/test/|/testdata/|^fixtures/)'
-locked='(^\.github/|^AGENTS\.md$|^scripts/coverage-gate\.sh$|^scripts/test-guard\.sh$|^web/test/tsconfig\.json$|^sidecar/pytest\.ini$|^sidecar/pyproject\.toml$|^sidecar/conftest\.py$)'
+append_only='(_test\.go$|^sidecar/tests/|^web/test/|^e2e/tests/|/testdata/|^fixtures/)'
+locked='(^\.github/|^AGENTS\.md$|^scripts/coverage-gate\.sh$|^scripts/test-guard\.sh$|^web/test/tsconfig\.json$|^sidecar/pytest\.ini$|^sidecar/pyproject\.toml$|^sidecar/conftest\.py$|^e2e/playwright\.config\.ts$)'
 weakening='(t\.Skip|SkipNow|testing\.Short\(\)|\.skip\(|\.todo\(|\bskip:|\bonly:|pytest\.mark\.(skip|xfail)|pytest\.skip|//go:build)'
 
 database_skip='t.Skip("TEST_DATABASE_URL not set")'
