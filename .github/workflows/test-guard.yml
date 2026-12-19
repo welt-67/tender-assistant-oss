@@ -1,0 +1,41 @@
+name: test-guard
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: read
+concurrency:
+  group: test-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  test-guard:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      LABEL: tests-change-approved
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: A new push needs a new approval
+        if: github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'tests-change-approved')
+        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/$LABEL" --silent || true
+      - name: Approval was given by a person, not by an app or agent
+        id: approval
+        run: |
+          labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
+          approved=false
+          if grep -qx "$LABEL" <<<"$labels"; then
+            by_app=$(gh api "repos/$REPO/issues/$PR/events?per_page=100" \
+              --jq "[.[] | select(.event == \"labeled\" and .label.name == \"$LABEL\")] | last | (.performed_via_github_app != null) or (.actor.type != \"User\")")
+            if [ "$by_app" = "false" ]; then approved=true; else echo "label $LABEL was added by an app or bot, which does not count"; fi
+          fi
+          echo "approved=$approved" >> "$GITHUB_OUTPUT"
+      - name: Existing tests, fixtures and CI config are unchanged
+        env:
+          TESTS_CHANGE_APPROVED: ${{ steps.approval.outputs.approved }}
+        run: scripts/test-guard.sh origin/${{ github.base_ref }}

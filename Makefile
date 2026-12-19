@@ -1,7 +1,7 @@
 TEST_DATABASE_URL ?= postgres://tender:tender@localhost:5432/tender_test?sslmode=disable
 EVAL_DATABASE_URL ?= $(TEST_DATABASE_URL)
 
-.PHONY: up up-auth up-all up-nrw up-sources down reset logs generate test test-go test-sources test-e2e test-live-nrw test-sidecar test-web fixtures eval-data eval eval-up
+.PHONY: up up-auth up-all up-nrw up-sources down reset logs generate test test-go test-sources test-e2e test-live-nrw test-sidecar test-web coverage fixtures eval-data eval eval-up
 
 up: ## Full stack, demo mode without login, at http://localhost:8090
 	docker compose up -d --build
@@ -59,7 +59,14 @@ test-sidecar:
 	cd sidecar && python3 -m pytest -q
 
 test-web:
-	cd web && npm test && npx tsc --noEmit
+	cd web && npm test && npm run typecheck
+
+coverage: ## Changed-line coverage, mutation testing and the test guard, as CI runs them on pull requests
+	TEST_DATABASE_URL="$(TEST_DATABASE_URL)" scripts/coverage-gate.sh go
+	TEST_DATABASE_URL="$(TEST_DATABASE_URL)" scripts/coverage-gate.sh mutation
+	scripts/coverage-gate.sh sidecar
+	scripts/coverage-gate.sh web
+	scripts/test-guard.sh
 
 fixtures: ## Re-render fixture PDFs from their .txt sources
 	python3 scripts/make_fixture_pdf.py

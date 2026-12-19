@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   backend:
     runs-on: ubuntu-latest
@@ -18,6 +20,8 @@ jobs:
       TEST_DATABASE_URL: postgres://tender:tender@localhost:5432/tender_test?sslmode=disable
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -30,25 +34,50 @@ jobs:
           go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen -config internal/api/cfg.yaml api/openapi.yaml
           git diff --exit-code internal/api/oapi.gen.go
       - run: go test -p 1 -count=1 ./...
+        if: github.event_name != 'pull_request'
+      - name: Changed lines are covered by tests
+        if: github.event_name == 'pull_request'
+        run: scripts/coverage-gate.sh go origin/${{ github.base_ref }}
+      - name: Tests catch injected bugs in changed code
+        if: github.event_name == 'pull_request'
+        run: scripts/coverage-gate.sh mutation origin/${{ github.base_ref }}
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: coverage-go
+          path: build/coverage/
+          if-no-files-found: ignore
   sidecar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install -r sidecar/requirements-dev.txt
       - run: cd sidecar && python -m pytest -q
+        if: github.event_name != 'pull_request'
+      - name: Changed lines are covered by tests
+        if: github.event_name == 'pull_request'
+        run: pip install diff-cover==12.0.0 && scripts/coverage-gate.sh sidecar origin/${{ github.base_ref }}
   web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: cd web && npm ci
       - run: cd web && npm test
-      - run: cd web && npx tsc --noEmit
+        if: github.event_name != 'pull_request'
+      - name: Changed lines are covered by tests
+        if: github.event_name == 'pull_request'
+        run: scripts/coverage-gate.sh web origin/${{ github.base_ref }}
+      - run: cd web && npm run typecheck
       - name: Generated client types are up to date
         run: cd web && npm run generate && git diff --exit-code src/api/schema.d.ts
       - run: cd web && EXPO_OFFLINE=1 npx expo export --platform web
