@@ -1,0 +1,12 @@
+Handelsregister B des {{c:registerCourt}}
+Aktueller Ausdruck – Abruf vom {{date:-15}}
+
+Nummer der Firma: {{c:registerNumber}}
+1. Firma: {{c:name}}
+2. Sitz: Beispielstadt (fiktiv); Geschäftsanschrift: {{c:street}}, {{c:zip}} {{c:city}}
+3. Gegenstand des Unternehmens: Planung, Errichtung, Wartung und Instandsetzung von Brandmelde-,
+   Rauchabzugs-, Sprachalarm- und Löschanlagen sowie Handel mit Brandschutztechnik.
+4. Stammkapital: 50.000,00 EUR
+5. Geschäftsführerin: {{c:managingDirector}}, Beispielstadt (fiktiv), einzelvertretungsberechtigt
+6. Rechtsform: Gesellschaft mit beschränkter Haftung; Gesellschaftsvertrag vom 02.03.{{c:founded}}
+Tag der letzten Eintragung: 11.07.2022

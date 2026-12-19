@@ -1,0 +1,12 @@
+Beispiel Versicherung AG (fiktiv)
+Versicherungsbestätigung Betriebshaftpflichtversicherung
+
+Versicherungsnehmer: {{c:name}}, {{c:street}}, {{c:zip}} {{c:city}}
+Versicherer: Beispiel Versicherung AG (fiktiv)
+Versicherungsschein-Nr.: BHV-99-4471-MU
+
+Deckungssumme Personen- und Sachschäden: 5.000.000 EUR je Schadenereignis
+Deckungssumme Vermögensschäden: 500.000 EUR
+Versicherungszeitraum: {{date:-65}} bis {{date:+300}}
+
+Mitversichert sind Montage, Errichtung und Wartung von Brandschutzanlagen.

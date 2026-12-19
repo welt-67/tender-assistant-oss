@@ -1,0 +1,10 @@
+Kreis Beispielland (fiktiv) – Liegenschaften
+Referenzschreiben
+
+Auftraggeber: Kreis Beispielland (fiktiv)
+Bauvorhaben: Brandmeldeanlage Kreisverwaltung, Haupthaus
+Gewerk: Brandmeldeanlage nach DIN 14675
+Auftragssumme: 132.000 EUR netto
+Ausführungszeitraum: {{date:-2450}} bis {{date:-2300}}
+
+Neuerrichtung mit 190 Meldern. Die Leistung wurde vertragsgemäß erbracht.

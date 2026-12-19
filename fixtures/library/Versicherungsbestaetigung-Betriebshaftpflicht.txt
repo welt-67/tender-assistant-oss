@@ -1,0 +1,9 @@
+Beispiel Versicherung AG (fiktiv)
+Versicherungsbestätigung Betriebshaftpflichtversicherung
+Versicherungsnehmer: Muster Brandschutz GmbH, Beispielweg 12, 50667 Köln
+Versicherer: Beispiel Versicherung AG (fiktiv)
+Versicherungsschein-Nr.: BH-0000-DEMO
+Deckungssumme: 5.000.000 EUR pauschal für Personen-, Sach- und Vermögensschäden je Versicherungsfall
+Versicherungszeitraum: 01.01.2027 bis 31.12.2030
+Der Versicherungsschutz besteht für Planung, Errichtung und Instandhaltung von Brandmeldeanlagen.
+Köln, ausgestellt am 02.12.2026

@@ -1,0 +1,10 @@
+Seniorenzentrum Am Lindenplatz gGmbH (fiktiv)
+Referenzschreiben
+
+Auftraggeber: Seniorenzentrum Am Lindenplatz gGmbH (fiktiv)
+Bauvorhaben: Erneuerung Brandmelde- und Sprachalarmanlage Haus A und B
+Gewerk: Brandmeldeanlage und Sprachalarmanlage
+Auftragssumme: 241.500 EUR netto
+Ausführungszeitraum: {{date:-940}} bis {{date:-700}}
+
+Die Arbeiten erfolgten im laufenden Betrieb. Fachlich und organisatorisch sehr gute Ausführung.

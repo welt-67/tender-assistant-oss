@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NOTICE_NAT
+	 VERSION="R1.2019">
+	<CONTRACTING_BODY>
+		<ADDRESS_CONTRACTING_BODY>
+			<OFFICIALNAME>Bezirksregierung Düsseldorf</OFFICIALNAME>
+			<ADDRESS>Cecilienallee 2</ADDRESS>
+			<TOWN>Düsseldorf</TOWN>
+			<POSTAL_CODE>40474</POSTAL_CODE>
+			<COUNTRY>DE</COUNTRY>
+			<CONTACT_POINT>Zentrale Vergabestelle</CONTACT_POINT>
+			<CONTACT_PERSON/>
+			<PHONE>+49 2114751457</PHONE>
+			<E_MAIL>zentrale.vergabestelle@brd.nrw.de</E_MAIL>
+			<FAX>+49 2114752971</FAX>
+			<URL>http://www.brd.nrw.de</URL>
+		</ADDRESS_CONTRACTING_BODY>
+		<ADDRESS_DOCUMENTS>
+			<DOCUMENT_URL>https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YYRDYMAAUQ1S/documents</DOCUMENT_URL>
+		</ADDRESS_DOCUMENTS>
+		<ADDRESS_TENDERS_REQUEST>
+			<URL_PARTICIPATION>https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YYRDYMAAUQ1S</URL_PARTICIPATION>
+		</ADDRESS_TENDERS_REQUEST>
+		<ADDRESS_GRANTING>
+			<IDEM/>
+		</ADDRESS_GRANTING>
+	</CONTRACTING_BODY>
+	<OBJECT_CONTRACT>
+		<TITLE>Boten- und Kurierfahrten für die Bezirksregierung Düsseldorf</TITLE>
+		<REFERENCE_NUMBER>V048/26</REFERENCE_NUMBER>
+		<CPV_CODES>
+			<CPV_CODE>64100000-7</CPV_CODE>
+			<CPV_CODE>64120000-3</CPV_CODE>
+		</CPV_CODES>
+		<TYPE_CONTRACT/>
+		<PLACE_OF_FULLFILMENT>
+			<MAINPLACE>
+				<OFFICIALNAME>Bezirksregierung Düsseldorf</OFFICIALNAME>
+				<ADDRESS>Cecilienallee 2</ADDRESS>
+				<TOWN>Düsseldorf</TOWN>
+				<POSTAL_CODE>40474</POSTAL_CODE>
+				<COUNTRY>DE</COUNTRY>
+			</MAINPLACE>
+			<ADDITIONAL_PLACES/>
+			<ADDITIONAL_INFORMATION>
+				<P>Weitere Dienststellen der Bezirksregierung Düsseldorf sowie andere Behörden und Institutionen innerhalb und außerhalb des Stadtgebiets von Düsseldorf.</P>
+				<P>Weitere Informationen entnehmen Sie bitte den Vergabeunterlagen.</P>
+			</ADDITIONAL_INFORMATION>
+		</PLACE_OF_FULLFILMENT>
+		<SHORT_DESC>
+			<P>Art der Leistung</P>
+			<P>Dienstleistung Kurier- und Postfahrten</P>
+			<P>Umfang der Leistung</P>
+			<P>Gegenstand der Vergabe ist die Durchführung des Postfachservices und der Postabholung, sowie von Boten- und Kurierfahrten innerhalb des Stadtgebietes von Düsseldorf und den Städten Essen und Mönchengladbach.</P>
+		</SHORT_DESC>
+		<LOT_DIVISION>
+			<LOT_CHOICE>NO</LOT_CHOICE>
+		</LOT_DIVISION>
+		<AWARD_CRITERIA_DOC>
+			<CHOICE>PRICE</CHOICE>
+			<AWARD_CRITERIAS/>
+			<ADDITIONAL_INFOS/>
+		</AWARD_CRITERIA_DOC>
+		<TIME_FRAME>
+			<DATE>
+				<DATE_START>
+					<DAY>1</DAY>
+					<MONTH>2</MONTH>
+					<YEAR>2027</YEAR>
+				</DATE_START>
+				<DATE_END>
+					<DAY>31</DAY>
+					<MONTH>1</MONTH>
+					<YEAR>2029</YEAR>
+				</DATE_END>
+			</DATE>
+			<DAYS/>
+			<MONTH/>
+			<ADDITIONAL_INFO>Der Vertrag wird für den Zeitraum vom 01.02.2027 bis 31.01.2029 geschlossen. 
+Eine Verlängerungsoption ist nicht vorgesehen.</ADDITIONAL_INFO>
+		</TIME_FRAME>
+		<VARIANTS>NO_ADDITIONAL_OFFERS</VARIANTS>
+		<MULTIPLE_MAINOFFERS_ALLOWED/>
+	</OBJECT_CONTRACT>
+	<LEFTI>
+		<PARTICIPATION_CONDITION/>
+		<SUITABILITY>
+			<P></P>
+			<P>Vorzulegende Nachweise:</P>
+			<P>Eintragung Anbieterverzeichnis Bundesnetzagentur; Es ist von jedem Bieter/ jedem Mitglied der Bietergemeinschaft ein Nachweis beizubringen, dass dieser im Anbieterverzeichnis für Postdienstleistungen bei der Bundesnetzagentur eingetragen ist, oder sein Antrag zur Prüfung bei der Bundesnetzagentur vorliegt. Anträge die von der Bundesnetzagentur angenommen wurden und noch nicht Entschieden sind, sind ebenfalls bei der Angebotsabgabe nachzuweisen. Der Auftraggeberin ist unverzüglich nach positivem Bescheid der Bundesnetzagentur die erfolgreiche Eintragung nachzuweisen.; Mit dem Angebot; Mittels Dritterklärung</P>
+		</SUITABILITY>
+		<ECONOMIC_FINANCIAL_INFO/>
+		<TECHNICAL_PROFESSIONAL_INFO/>
+		<ADDITIONAL_INFOS/>
+		<MAIN_FINANCING_CONDITION/>
+		<DEPOSITS_GUARANTEES_REQUIRED/>
+		<LEGAL_FORM/>
+	</LEFTI>
+	<PROCEDURE>
+		<PUBLICATION_ID>CXS7YYRDYMAAUQ1S</PUBLICATION_ID>
+		<CONTRACTING_RULE>UVGO</CONTRACTING_RULE>
+		<PROCEDURE_TYPE_LABEL>Öffentliche Ausschreibung</PROCEDURE_TYPE_LABEL>
+		<TYPE_OF_TENDER>SERVICES</TYPE_OF_TENDER>
+		<PROTECT_CONFIDENTIALITY_OF_DOCUMENTS>
+			<CONFIDENTIALITY_AGREEMENT/>
+			<MEASURES/>
+		</PROTECT_CONFIDENTIALITY_OF_DOCUMENTS>
+		<SUBSEQUENT_REQUEST/>
+		<NB_MIN_LIMIT_CANDIDATE/>
+		<NB_MAX_LIMIT_CANDIDATE/>
+		<CRITERIA_CANDIDATE/>
+		<RECEIPT_TENDER>
+			<DAY>22</DAY>
+			<MONTH>12</MONTH>
+			<YEAR>2026</YEAR>
+			<HOUR>10</HOUR>
+			<MIN>0</MIN>
+		</RECEIPT_TENDER>
+		<DATE_DISPATCH_INVITATIONS/>
+		<DATE_TENDER_VALID>
+			<DAY>20</DAY>
+			<MONTH>1</MONTH>
+			<YEAR>2027</YEAR>
+		</DATE_TENDER_VALID>
+		<LANGUAGES/>
+		<OPENING_CONDITION/>
+	</PROCEDURE>
+	<COMPLEMENTARY_INFO>
+		<ADDITIONAL_INFOS>
+			<P>1. Der AG weist darauf hin, dass allein der Inhalt der vorliegenden Veröffentlichung maßgeblich ist, wenn die Bekanntmachung zusätzlich in weiteren Bekanntmachungsmedien veröffentlich wird und der Bekanntmachungstext in diesen zusätzlichen Bekanntmachungen nicht vollständig, unrichtig, verändert oder mit weiteren Angaben wiedergegeben wird.</P>
+			<P>2. Die Vergabeunterlagen werden ausschließlich elektronisch auf dem Vergabemarktplatz NRW unter https://www.evergabe.nrw.de zur Verfügung gestellt. Die Beantwortung von Fragen zum Verfahren sowie sämtliche Kommunikation zwischen den Beteiligten und der Vergabestelle erfolgt ausschließlich über das o. g. Vergabeportal. Beteiligte sind daher im eigenen Interesse gehalten, die dort für diese eingerichteten Postfächer regelmäßig auf neue Informationen der Vergabestelle zu kontrollieren.</P>
+			<P>3. Der AG hat für die Einreichung der Angebote Vordrucke zur Verfügung gestellt. Diese sind für die Einreichung der Angebote zu verwenden. Die Vordrucke sowie die weiteren Unterlagen zum Verfahren können über das o. g. Vergabeportal abgerufen werden.</P>
+			<P>4. Etwaige Fragen von interessierten Unternehmen müssen bis spätestens zum 11.12.2026  über das o. g. Vergabeportal übersendet werden.</P>
+		</ADDITIONAL_INFOS>
+		<ADDRESS_MEDIATION/>
+	</COMPLEMENTARY_INFO>
+	<AWARD_CONTRACT/>
+</NOTICE_NAT>

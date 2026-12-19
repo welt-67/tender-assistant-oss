@@ -1,0 +1,15 @@
+{{c:handwerkskammer}}
+Bescheinigung über die Eintragung in die Handwerksrolle
+
+Hiermit wird bescheinigt, dass der nachstehende Betrieb in die Handwerksrolle eingetragen ist.
+
+Betrieb: {{c:name}}
+Anschrift: {{c:street}}, {{c:zip}} {{c:city}}
+Handwerk: Elektrotechniker-Handwerk (Nr. 25 der Anlage A zur HwO)
+Betriebsleiterin: {{c:managingDirector}}, Elektrotechnikermeisterin
+Eintragungsnummer: HWK-BS-2009-04471
+Tag der Eintragung: 14.04.2009
+Ausgestellt von: {{c:handwerkskammer}}
+Ausgestellt am: {{date:-210}}
+
+Diese Bescheinigung ist unbefristet gültig, solange die Eintragung besteht.

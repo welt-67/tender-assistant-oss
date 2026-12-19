@@ -1,0 +1,22 @@
+Gemeinde Musterbach (fiktiv) – Bauamt
+Vergabeunterlagen
+Vergabenummer: EVAL-BS-2027-002
+Maßnahme: Sprinkleranlage Lagerhalle Bauhof Musterbach
+Verfahrensart: Öffentliche Ausschreibung nach VOB/A
+
+Fristen
+Angebotsfrist: {{datetime:+28@10:00}}
+Rückfragen sind bis zum {{date:+18}} schriftlich über die Plattform zu stellen.
+Bindefrist: {{date:+88}}
+Ausführung: {{date:+60}} bis {{date:+150}}
+Angebote sind elektronisch über die Vergabeplattform abzugeben.
+Eignungsnachweise
+Nachweis der Anerkennung als Errichterfirma für Sprinkleranlagen durch VdS (Richtlinie VdS CEA 4001) oder gleichwertig.
+Der Bieter muss mindestens zwei Referenzen über die Errichtung von Sprinkleranlagen aus den letzten drei Jahren vorlegen.
+Nachweis der Eintragung in die Handwerksrolle oder das Verzeichnis zulassungsfreier Handwerke.
+Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens 5.000.000 EUR.
+Mindestumsatz von 1.000.000 EUR pro Jahr in den letzten drei Geschäftsjahren.
+Die Eigenerklärung zur Eignung (Formblatt 124) ist vorzulegen.
+
+Zuschlagskriterien: Preis 100 %
+Mängelansprüche: 4 Jahre nach VOB/B.

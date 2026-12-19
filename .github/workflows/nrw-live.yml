@@ -1,0 +1,14 @@
+name: nrw-live
+on:
+  schedule:
+    - cron: "30 5 * * *" # after the exports are rebuilt at 23:00 Berlin
+  workflow_dispatch:
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test -tags live -run TestNRWLive -count=1 -v ./internal/ingest/

@@ -1,0 +1,13 @@
+Anerkennung als Errichterfirma für Brandmeldeanlagen
+nach den VdS-Richtlinien für Brandmeldeanlagen (Muster)
+
+Ausstellende Stelle: Anerkennungsstelle Sachschutz Beispielstadt (fiktiv)
+Anerkennungs-Nr.: AS-BMA-9907
+
+Firma: {{c:name}}, {{c:zip}} {{c:city}}
+
+Die Anerkennung gilt ausschließlich für Brandmeldeanlagen (BMA).
+Sie gilt nicht für Sprinkleranlagen, Gaslöschanlagen oder Sprachalarmanlagen.
+
+Gültig ab: {{date:-300}}
+Gültig bis: {{date:+430}}

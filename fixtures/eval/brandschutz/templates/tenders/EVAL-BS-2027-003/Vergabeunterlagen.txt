@@ -1,0 +1,22 @@
+Kreis Beispielland (fiktiv) – Amt für Liegenschaften
+Aufforderung zur Angebotsabgabe – Rahmenvertrag
+Vergabenummer: EVAL-BS-2027-003
+Gegenstand: Wartung und Instandsetzung der RWA-Anlagen in 14 Liegenschaften, 2027 bis 2029
+
+A. Termine
+Schlusstermin für den Eingang der Angebote: {{datetime:+21@10:00}}
+Fragen zum Verfahren können bis spätestens {{date:+12}} gestellt werden.
+Die Zuschlags- und Bindefrist endet am {{date:+81}}.
+Vertragslaufzeit: {{date:+45}} bis {{date:+775}}
+Das Angebot ist ausschließlich elektronisch über die Vergabeplattform einzureichen; Papierangebote werden ausgeschlossen.
+B. Eignung
+Mit dem Angebot einzureichen:
+a) Unbedenklichkeitsbescheinigung des Finanzamtes (aktuell)
+b) Nachweis der Eintragung in die Handwerksrolle
+c) Nachweis Betriebshaftpflichtversicherung, Deckung mindestens 2.000.000 EUR je Schadenfall
+d) mindestens eine Referenz über Rauchabzugsanlagen (RWA) aus den letzten drei Jahren
+e) Eigenerklärung zur Eignung, Formblatt 124 – vorzulegen mit dem Angebot
+
+C. Wertung
+Der Zuschlag erfolgt auf das wirtschaftlichste Angebot. Gewichtung: Preis 60 %, Wartungskonzept 40 %
+Für Mängelansprüche gelten 2 Jahre.

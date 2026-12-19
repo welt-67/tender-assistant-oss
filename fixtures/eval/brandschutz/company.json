@@ -1,0 +1,35 @@
+{
+  "_comment": "MUSTER / fiktiv. Erfundene Firma für die Evaluation. Steuernummer, USt-IdNr. und Registernummer haben ein gültiges Format, gehören aber zu keinem echten Unternehmen. Alle Orte mit '(fiktiv)' sind erfunden.",
+  "tenant": "eval-musterfeld",
+  "company": {
+    "name": "Musterfeld Brandschutztechnik GmbH",
+    "legalForm": "GmbH",
+    "street": "Am Prüfstand 7",
+    "zip": "47999",
+    "city": "Beispielstadt (fiktiv)",
+    "registerCourt": "Amtsgericht Beispielstadt (fiktiv)",
+    "registerNumber": "HRB 99871",
+    "vatId": "DE999123455",
+    "employees": 23,
+    "contactName": "Jana Musterfeld",
+    "contactEmail": "angebote@musterfeld-brandschutz.example",
+    "contactPhone": "02999 000123"
+  },
+  "extra": {
+    "taxNumber": "199/5999/0042",
+    "finanzamt": "Finanzamt Beispielstadt (fiktiv)",
+    "betriebsnummer": "99912345",
+    "bgMember": "BG-9900-4471",
+    "handwerkskammer": "Handwerkskammer Beispielstadt (fiktiv)",
+    "managingDirector": "Jana Musterfeld",
+    "founded": "2009"
+  },
+  "profile": {
+    "cpvPrefixes": ["45312", "45343", "31625", "50413"],
+    "nutsPrefixes": ["DEA"],
+    "keywords": ["Brandmelde", "Rauchabzug", "RWA", "Sprinkler", "Feuerlösch", "Sprachalarm"],
+    "valueMinCents": 2000000,
+    "valueMaxCents": 150000000,
+    "digestEmail": "angebote@musterfeld-brandschutz.example"
+  }
+}

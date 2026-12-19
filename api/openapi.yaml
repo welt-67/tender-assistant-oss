@@ -1,0 +1,1280 @@
+openapi: 3.0.3
+info:
+  title: tender-assistant API
+  version: 0.1.0
+  description: |
+    Contract for the tender-assistant PoC. The Go server types (internal/api/oapi.gen.go) and the web client
+    types (web/src/api/schema.d.ts) are generated from this file: run `make generate`.
+    User-visible strings are never returned as prose; the API returns message keys plus params (ADR 0007).
+servers:
+  - url: /api
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /me:
+    get:
+      operationId: getMe
+      responses:
+        "200":
+          description: Current user and tenant
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+  /profile:
+    get:
+      operationId: getProfile
+      responses:
+        "200":
+          description: Alert profile of the tenant
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+    put:
+      operationId: putProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Profile" }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+  /alerts:
+    get:
+      operationId: listAlerts
+      responses:
+        "200":
+          description: Matching notices for the tenant, best first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Alert" }
+  /alerts/{alertId}/feedback:
+    post:
+      operationId: postAlertFeedback
+      parameters:
+        - { $ref: "#/components/parameters/AlertId" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FeedbackInput" }
+      responses:
+        "204": { description: Stored }
+  /notices/{noticeId}:
+    get:
+      operationId: getNotice
+      parameters:
+        - { $ref: "#/components/parameters/NoticeId" }
+      responses:
+        "200":
+          description: Notice
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Notice" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /tenders:
+    get:
+      operationId: listTenders
+      responses:
+        "200":
+          description: Saved tenders
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Tender" }
+    post:
+      operationId: createTender
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateTender" }
+      responses:
+        "201":
+          description: Saved (idempotent per notice)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Tender" }
+  /tenders/{tenderId}:
+    get:
+      operationId: getTender
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      responses:
+        "200":
+          description: Tender with documents, extracted facts and pipeline state
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TenderDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /tenders/{tenderId}/documents:
+    post:
+      operationId: uploadDocuments
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items: { type: string, format: binary }
+      responses:
+        "202":
+          description: Stored; analysis job queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TenderDetail" }
+        "402": { $ref: "#/components/responses/BudgetExceeded" }
+  /tenders/{tenderId}/documents/{documentId}/pages/{page}:
+    get:
+      operationId: getDocumentPage
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+        - { $ref: "#/components/parameters/DocumentId" }
+        - name: page
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        "200":
+          description: Parsed text of one page, to show a fact's source
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentPage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /facts/{factId}/confirm:
+    post:
+      operationId: confirmFact
+      parameters:
+        - name: factId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204": { description: Confirmed by the user }
+  /tenders/{tenderId}/checklist:
+    get:
+      operationId: getChecklist
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      responses:
+        "200":
+          description: Readiness checklist against the vault
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Checklist" }
+  /tenders/{tenderId}/signals:
+    get:
+      operationId: listTenderSignals
+      description: The tender's agent trail, oldest first. Poll with `after` set to the last id seen.
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+        - name: after
+          in: query
+          required: false
+          schema: { type: integer, format: int64, minimum: 0 }
+      responses:
+        "200":
+          description: Signals of this tender and its documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Signal" }
+  /tenders/{tenderId}/forms:
+    get:
+      operationId: listForms
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      responses:
+        "200":
+          description: Forms that can be prefilled for this tender
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/FormDraft" }
+  /tenders/{tenderId}/forms/{formKind}:
+    get:
+      operationId: downloadForm
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+        - name: formKind
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/FormKind" }
+      responses:
+        "200":
+          description: Prefilled DOCX draft; the user must review it
+          content:
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema: { type: string, format: binary }
+  /tenders/{tenderId}/status:
+    put:
+      operationId: setTenderStatus
+      description: Record the bid outcome. Submitted, won and lost tenders are reused as past bids for matching.
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TenderStatusInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Tender" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /tenders/{tenderId}/similar:
+    get:
+      operationId: listSimilarBids
+      description: Past bids (submitted tenders and past-bid documents in the library) similar to this tender.
+      parameters:
+        - { $ref: "#/components/parameters/TenderId" }
+      responses:
+        "200":
+          description: Best first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SimilarBid" }
+  /documents:
+    get:
+      operationId: listDocuments
+      description: Every document of the tenant, library and tender documents, newest first. Documents stay until deleted.
+      responses:
+        "200":
+          description: Documents with their extracted facts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/LibraryDocument" }
+    post:
+      operationId: uploadLibraryDocuments
+      description: Upload company documents (certificates, insurance confirmations, reference letters, past bids).
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items: { type: string, format: binary }
+      responses:
+        "202":
+          description: Stored; one analysis job per new document queued
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/LibraryDocument" }
+        "402": { $ref: "#/components/responses/BudgetExceeded" }
+  /documents/{documentId}:
+    delete:
+      operationId: deleteDocument
+      description: Deletes a library document and its facts. Tender documents are deleted with their tender only.
+      parameters:
+        - { $ref: "#/components/parameters/DocumentId" }
+      responses:
+        "204": { description: Deleted }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /documents/{documentId}/pages/{page}:
+    get:
+      operationId: getLibraryDocumentPage
+      parameters:
+        - { $ref: "#/components/parameters/DocumentId" }
+        - name: page
+          in: path
+          required: true
+          schema: { type: integer, minimum: 1 }
+      responses:
+        "200":
+          description: Parsed text of one page of any document of the tenant
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentPage" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /document-sources/plugins:
+    get:
+      operationId: listSourcePlugins
+      description: Connector plugins this server offers (SMB file share, S3 bucket, SharePoint library) and the fields each needs.
+      responses:
+        "200":
+          description: Plugins by kind
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SourcePlugin" }
+  /document-sources:
+    get:
+      operationId: listDocumentSources
+      description: Connected document sources of the tenant. Secrets are never returned, only which secret fields are set.
+      responses:
+        "200":
+          description: Sources, oldest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/DocumentSource" }
+    post:
+      operationId: createDocumentSource
+      description: Connect a document source. The server tests the connection first, stores secrets encrypted and starts the first sync.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewDocumentSource" }
+      responses:
+        "201":
+          description: Connected; first sync queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentSource" }
+        "400":
+          description: Unknown kind, missing field (params.field) or no encryption key configured on the server
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: Connection test failed (params.detail)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /document-sources/{sourceId}:
+    patch:
+      operationId: updateDocumentSource
+      parameters:
+        - { $ref: "#/components/parameters/SourceId" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DocumentSourcePatch" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentSource" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      operationId: deleteDocumentSource
+      description: Disconnects the source and forgets its credentials. Documents already imported stay in the library.
+      parameters:
+        - { $ref: "#/components/parameters/SourceId" }
+      responses:
+        "204": { description: Disconnected }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /document-sources/{sourceId}/sync:
+    post:
+      operationId: syncDocumentSource
+      description: Sync now instead of waiting for the interval.
+      parameters:
+        - { $ref: "#/components/parameters/SourceId" }
+      responses:
+        "202":
+          description: Sync queued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentSource" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /documents/facts/{factId}/adopt:
+    post:
+      operationId: adoptDocumentFact
+      description: Copy a certificate or reference found in a document into the vault after the user checked it.
+      parameters:
+        - name: factId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201":
+          description: Vault entry created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdoptResult" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: Fact cannot be adopted (kind) or was adopted already
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /vault/company:
+    get:
+      operationId: getCompany
+      responses:
+        "200":
+          description: Company master data
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Company" }
+    put:
+      operationId: putCompany
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Company" }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Company" }
+  /vault/certificates:
+    get:
+      operationId: listCertificates
+      responses:
+        "200":
+          description: Certificates and proofs
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Certificate" }
+    post:
+      operationId: createCertificate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CertificateInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Certificate" }
+  /vault/certificates/{id}:
+    delete:
+      operationId: deleteCertificate
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "204": { description: Deleted }
+  /vault/references:
+    get:
+      operationId: listReferences
+      responses:
+        "200":
+          description: Project references
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Reference" }
+    post:
+      operationId: createReference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReferenceInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Reference" }
+  /vault/references/{id}:
+    delete:
+      operationId: deleteReference
+      parameters:
+        - { $ref: "#/components/parameters/Id" }
+      responses:
+        "204": { description: Deleted }
+  /usage:
+    get:
+      operationId: getUsage
+      responses:
+        "200":
+          description: Token usage and budget of the tenant
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Usage" }
+  /agents:
+    get:
+      operationId: getAgentOverview
+      description: Who works on what right now, what waits in line, and what the AI cost this month.
+      responses:
+        "200":
+          description: Agent roster, queue and cost
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AgentOverview" }
+  /admin/ingest:
+    post:
+      operationId: runIngest
+      description: Dev/demo only. Runs all ingest adapters once and matches new notices.
+      responses:
+        "200":
+          description: Run summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IngestResult" }
+  /admin/digest:
+    post:
+      operationId: runDigest
+      description: Dev/demo only. Sends the daily digest email now.
+      responses:
+        "200":
+          description: Run summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DigestResult" }
+  /chat/threads:
+    get:
+      operationId: listChatThreads
+      description: The caller's own chat threads, newest first.
+      responses:
+        "200":
+          description: Threads
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ChatThread" } }
+    post:
+      operationId: createChatThread
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatThreadInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatThread" }
+  /chat/threads/{threadId}:
+    get:
+      operationId: getChatThread
+      parameters:
+        - { $ref: "#/components/parameters/ThreadId" }
+      responses:
+        "200":
+          description: Thread with its messages, derived from the event log
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatThreadDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      operationId: deleteChatThread
+      parameters:
+        - { $ref: "#/components/parameters/ThreadId" }
+      responses:
+        "204": { description: Deleted }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /chat/threads/{threadId}/messages:
+    post:
+      operationId: sendChatMessage
+      description: |
+        Runs one assistant turn and streams it as server-sent events. Event names: `text` {text}, `tool_start`
+        {tool}, `tool_end` {tool, ok}, `approval` {callId, tool, args}, `done` {outcome}, `error` {code}.
+      parameters:
+        - { $ref: "#/components/parameters/ThreadId" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatMessageInput" }
+      responses:
+        "200":
+          description: Event stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /chat/threads/{threadId}/approvals/{callId}:
+    post:
+      operationId: decideChatApproval
+      description: Confirms or declines a pending change the assistant asked for, then continues the turn as SSE.
+      parameters:
+        - { $ref: "#/components/parameters/ThreadId" }
+        - name: callId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatApprovalInput" }
+      responses:
+        "200":
+          description: Event stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: No pending change with this id }
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    AlertId:
+      name: alertId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    NoticeId:
+      name: noticeId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    TenderId:
+      name: tenderId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ThreadId:
+      name: threadId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    SourceId:
+      name: sourceId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    BudgetExceeded:
+      description: Token budget of the tenant is used up
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, description: "Message key, e.g. error.not_found" }
+        params: { type: object, additionalProperties: true }
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+    Me:
+      type: object
+      required: [tenantId, tenantName, email, locale]
+      properties:
+        tenantId: { type: string, format: uuid }
+        tenantName: { type: string }
+        email: { type: string }
+        locale: { type: string, example: de-DE }
+    Profile:
+      type: object
+      required: [cpvPrefixes, nutsPrefixes, keywords]
+      properties:
+        cpvPrefixes: { type: array, items: { type: string }, example: ["4534", "4531"] }
+        nutsPrefixes: { type: array, items: { type: string }, example: ["DEA"] }
+        keywords: { type: array, items: { type: string }, example: ["Brandmeldeanlage"] }
+        valueMinCents: { type: integer, format: int64, nullable: true }
+        valueMaxCents: { type: integer, format: int64, nullable: true }
+        digestEmail: { type: string, nullable: true }
+    ChatThreadInput:
+      type: object
+      properties:
+        tenderId: { type: string, format: uuid }
+    ChatThread:
+      type: object
+      required: [id, title, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        tenderId: { type: string, format: uuid }
+        updatedAt: { type: string, format: date-time }
+    ChatToolStep:
+      type: object
+      required: [tool, ok]
+      properties:
+        tool: { type: string }
+        ok: { type: boolean }
+    ChatMessage:
+      type: object
+      required: [role, text]
+      properties:
+        role: { type: string, enum: [user, assistant] }
+        text: { type: string }
+        tools: { type: array, items: { $ref: "#/components/schemas/ChatToolStep" } }
+    ChatPending:
+      type: object
+      required: [callId, tool, args]
+      properties:
+        callId: { type: string }
+        tool: { type: string }
+        args: { type: object, additionalProperties: true }
+    ChatThreadDetail:
+      type: object
+      required: [thread, messages]
+      properties:
+        thread: { $ref: "#/components/schemas/ChatThread" }
+        messages: { type: array, items: { $ref: "#/components/schemas/ChatMessage" } }
+        pending: { $ref: "#/components/schemas/ChatPending" }
+    ChatMessageInput:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, maxLength: 4000 }
+    ChatApprovalInput:
+      type: object
+      required: [approve]
+      properties:
+        approve: { type: boolean }
+    Signal:
+      type: object
+      description: One step of an agent or a person on a tender (docs/specs/signals.md).
+      required: [id, at, actor, kind, state, subject, message, data]
+      properties:
+        id: { type: integer, format: int64 }
+        at: { type: string, format: date-time }
+        actor: { type: string }
+        kind: { type: string }
+        state: { type: string, enum: [started, progress, done, failed, needs_input] }
+        tenderId: { type: string, format: uuid }
+        documentId: { type: string, format: uuid }
+        subject: { type: string }
+        runId: { type: string, format: uuid }
+        supersedes: { type: integer, format: int64 }
+        resolved: { type: boolean, description: A later signal supersedes this one }
+        message: { $ref: "#/components/schemas/Message" }
+        data: { type: object, additionalProperties: true }
+    Message:
+      type: object
+      description: A message key with params, rendered by the client catalog.
+      required: [key]
+      properties:
+        key: { type: string }
+        params: { type: object, additionalProperties: true }
+    Notice:
+      type: object
+      required: [id, source, sourceId, title, buyer, cpv, nuts, procedure, publishedAt, portalUrl]
+      properties:
+        id: { type: string, format: uuid }
+        source: { type: string }
+        sourceId: { type: string }
+        title: { type: string }
+        description: { type: string }
+        buyer: { type: string }
+        place: { type: string }
+        cpv: { type: array, items: { type: string } }
+        nuts: { type: string }
+        procedure: { type: string, description: "Key, e.g. procedure.open" }
+        valueCents: { type: integer, format: int64, nullable: true }
+        deadlineAt: { type: string, format: date-time, nullable: true }
+        publishedAt: { type: string, format: date-time }
+        portalUrl: { type: string }
+    Alert:
+      type: object
+      required: [id, notice, score, fit, reasons, createdAt, scan]
+      properties:
+        id: { type: string, format: uuid }
+        notice: { $ref: "#/components/schemas/Notice" }
+        score: { type: number, format: double }
+        fit: { type: string, enum: [high, medium, low] }
+        reasons: { type: array, items: { $ref: "#/components/schemas/Message" } }
+        feedback: { type: string, enum: [relevant, irrelevant], nullable: true }
+        tenderId: { type: string, format: uuid, nullable: true }
+        createdAt: { type: string, format: date-time }
+        scan: { $ref: "#/components/schemas/AlertScan" }
+    AlertScan:
+      type: object
+      description: Automatic check of a notice against the document library, the vault and past bids.
+      required: [similar, evidence]
+      properties:
+        similar: { type: array, items: { $ref: "#/components/schemas/SimilarBid" } }
+        evidence: { type: array, items: { $ref: "#/components/schemas/EvidenceHint" } }
+    EvidenceHint:
+      type: object
+      description: A proof the notice text mentions, and whether the vault or library has it.
+      required: [label, status]
+      properties:
+        label: { $ref: "#/components/schemas/Message" }
+        status: { type: string, enum: [available, expired, missing] }
+        evidence: { $ref: "#/components/schemas/Evidence" }
+    SimilarBid:
+      type: object
+      required: [kind, id, title, buyer, score, reasons]
+      properties:
+        kind: { type: string, enum: [tender, document] }
+        id: { type: string, format: uuid, description: Tender id or library document id }
+        title: { type: string }
+        buyer: { type: string }
+        status: { $ref: "#/components/schemas/TenderStatus" }
+        at: { type: string, format: date-time, nullable: true, description: Submission date if known }
+        score: { type: number, format: double }
+        reasons: { type: array, items: { $ref: "#/components/schemas/Message" } }
+    FeedbackInput:
+      type: object
+      required: [feedback]
+      properties:
+        feedback: { type: string, enum: [relevant, irrelevant] }
+    CreateTender:
+      type: object
+      required: [noticeId]
+      properties:
+        noticeId: { type: string, format: uuid }
+    Tender:
+      type: object
+      required: [id, notice, analysis, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        notice: { $ref: "#/components/schemas/Notice" }
+        analysis: { $ref: "#/components/schemas/AnalysisState" }
+        status: { $ref: "#/components/schemas/TenderStatus" }
+        submittedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+    TenderStatus:
+      type: string
+      enum: [preparing, submitted, won, lost, dropped]
+    TenderStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: "#/components/schemas/TenderStatus" }
+    AnalysisState:
+      type: string
+      enum: [no_documents, queued, running, done, failed]
+    TenderDetail:
+      type: object
+      required: [tender, documents, facts, job]
+      properties:
+        tender: { $ref: "#/components/schemas/Tender" }
+        documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
+        facts: { type: array, items: { $ref: "#/components/schemas/Fact" } }
+        job: { $ref: "#/components/schemas/Job" }
+    Document:
+      type: object
+      required: [id, filename, mime, pages, status]
+      properties:
+        id: { type: string, format: uuid }
+        filename: { type: string }
+        mime: { type: string }
+        pages: { type: integer }
+        status: { type: string, enum: [uploaded, parsed, failed] }
+        category: { $ref: "#/components/schemas/DocumentCategory" }
+    DocumentCategory:
+      type: string
+      enum: [tender, certificate, insurance, reference, past_bid, other]
+    LibraryDocument:
+      type: object
+      required: [id, filename, mime, pages, status, category, analysis, createdAt, facts]
+      properties:
+        id: { type: string, format: uuid }
+        filename: { type: string }
+        mime: { type: string }
+        pages: { type: integer }
+        status: { type: string, enum: [uploaded, parsed, failed] }
+        category: { $ref: "#/components/schemas/DocumentCategory" }
+        analysis: { $ref: "#/components/schemas/AnalysisState" }
+        tenderId: { type: string, format: uuid, nullable: true }
+        tenderTitle: { type: string, nullable: true }
+        origin: { $ref: "#/components/schemas/DocumentOrigin" }
+        createdAt: { type: string, format: date-time }
+        facts: { type: array, items: { $ref: "#/components/schemas/DocumentFact" } }
+    SourceField:
+      type: object
+      required: [key, secret, required]
+      properties:
+        key: { type: string, description: "Setting name; the UI label is the message key sources.field.<key>" }
+        secret: { type: boolean, description: Stored encrypted and never returned }
+        required: { type: boolean }
+        example: { type: string }
+    SourcePlugin:
+      type: object
+      required: [kind, fields]
+      properties:
+        kind: { type: string, description: "Plugin name, e.g. smb, s3, sharepoint" }
+        fields: { type: array, items: { $ref: "#/components/schemas/SourceField" } }
+    SyncCounts:
+      type: object
+      required: [seen, imported, duplicates, unchanged, skipped, deferred, failed]
+      properties:
+        seen: { type: integer, description: Files found in the source }
+        imported: { type: integer, description: New or changed files added to the library }
+        duplicates: { type: integer, description: New or changed files whose content was already in the library (stored once) }
+        unchanged: { type: integer }
+        skipped: { type: integer, description: Unsupported type or larger than the size limit }
+        deferred: { type: integer, description: Left for the next run because of the per-run limit }
+        failed: { type: integer }
+    SyncStatus:
+      type: string
+      enum: [never, running, ok, failed, budget]
+    DocumentSource:
+      type: object
+      required: [id, kind, name, settings, secretKeys, enabled, intervalMinutes, status, counts, documents, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string }
+        name: { type: string }
+        settings: { type: object, additionalProperties: { type: string } }
+        secretKeys: { type: array, items: { type: string } }
+        enabled: { type: boolean }
+        intervalMinutes: { type: integer }
+        status: { $ref: "#/components/schemas/SyncStatus" }
+        lastSyncAt: { type: string, format: date-time, nullable: true }
+        nextSyncAt: { type: string, format: date-time, nullable: true }
+        lastError: { type: string, nullable: true }
+        counts: { $ref: "#/components/schemas/SyncCounts" }
+        documents: { type: integer, description: Library documents imported from this source }
+        createdAt: { type: string, format: date-time }
+    NewDocumentSource:
+      type: object
+      required: [kind, name, settings]
+      properties:
+        kind: { type: string }
+        name: { type: string, minLength: 1 }
+        settings: { type: object, additionalProperties: { type: string }, description: Plain and secret fields of the plugin together }
+        intervalMinutes: { type: integer, minimum: 5, default: 60 }
+    DocumentSourcePatch:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        enabled: { type: boolean }
+        intervalMinutes: { type: integer, minimum: 5 }
+    DocumentOrigin:
+      type: object
+      required: [sourceId, path]
+      properties:
+        sourceId: { type: string, format: uuid }
+        sourceName: { type: string, nullable: true }
+        kind: { type: string, nullable: true }
+        path: { type: string }
+    DocumentFactKind:
+      type: string
+      enum: [certificate, insurance, reference, turnover, past_bid, company]
+    DocumentFact:
+      type: object
+      required: [id, kind, value, source, confidence, needsReview]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: "#/components/schemas/DocumentFactKind" }
+        value:
+          type: object
+          additionalProperties: true
+          description: Kind-specific value, e.g. {"type":"DIN 14675","issuer":"...","validTo":"2028-05-31"}
+        source: { $ref: "#/components/schemas/Source" }
+        confidence: { type: number, format: double }
+        needsReview: { type: boolean }
+        adoptedId: { type: string, format: uuid, nullable: true }
+    AdoptResult:
+      type: object
+      required: [kind, id]
+      properties:
+        kind: { type: string, enum: [certificate, reference] }
+        id: { type: string, format: uuid }
+    Job:
+      type: object
+      required: [state, stage, done, total]
+      properties:
+        state: { $ref: "#/components/schemas/AnalysisState" }
+        stage: { type: string, description: "Key, e.g. stage.parse" }
+        done: { type: integer }
+        total: { type: integer }
+        error: { $ref: "#/components/schemas/Message" }
+    FactKind:
+      type: string
+      enum:
+        - deadline_offer
+        - deadline_questions
+        - deadline_binding
+        - execution_period
+        - submission_form
+        - award_criterion
+        - reference_requirement
+        - certificate_requirement
+        - insurance_requirement
+        - turnover_requirement
+        - required_form
+        - contract_penalty
+        - warranty
+        - contact
+    Fact:
+      type: object
+      required: [id, kind, value, source, confidence, needsReview, confirmed]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: "#/components/schemas/FactKind" }
+        value:
+          type: object
+          additionalProperties: true
+          description: Kind-specific structured value, e.g. {"at":"2027-01-20T10:00:00+01:00"}
+        source: { $ref: "#/components/schemas/Source" }
+        confidence: { type: number, format: double }
+        needsReview: { type: boolean }
+        confirmed: { type: boolean }
+        model: { type: string }
+        promptVersion: { type: string }
+    Source:
+      type: object
+      required: [documentId, filename, page, quote]
+      properties:
+        documentId: { type: string, format: uuid }
+        filename: { type: string }
+        page: { type: integer }
+        quote: { type: string }
+    DocumentPage:
+      type: object
+      required: [documentId, filename, page, pages, text]
+      properties:
+        documentId: { type: string, format: uuid }
+        filename: { type: string }
+        page: { type: integer }
+        pages: { type: integer }
+        text: { type: string }
+    ChecklistStatus:
+      type: string
+      enum: [ok, missing, expiring, unclear]
+    Checklist:
+      type: object
+      required: [overall, items, counts]
+      properties:
+        overall: { type: string, enum: [ready, gaps, cannot_assess, no_requirements] }
+        counts:
+          type: object
+          additionalProperties: { type: integer }
+        items: { type: array, items: { $ref: "#/components/schemas/ChecklistItem" } }
+    ChecklistItem:
+      type: object
+      required: [requirementId, type, label, mandatory, status, detail, source]
+      properties:
+        requirementId: { type: string, format: uuid }
+        type: { type: string, enum: [reference, certificate, insurance, turnover, form, other] }
+        label: { $ref: "#/components/schemas/Message" }
+        mandatory: { type: boolean }
+        status: { $ref: "#/components/schemas/ChecklistStatus" }
+        detail: { $ref: "#/components/schemas/Message" }
+        evidence: { type: array, items: { $ref: "#/components/schemas/Evidence" } }
+        fix: { type: string, enum: [add_certificate, add_reference, edit_company, download_form], nullable: true }
+        source: { $ref: "#/components/schemas/Source" }
+        candidates:
+          type: array
+          description: Every company document, certificate or reference the matcher looked at for this requirement, with its verdict
+          items: { $ref: "#/components/schemas/Candidate" }
+    Candidate:
+      type: object
+      required: [evidence, verdict, reason, decidedBy]
+      properties:
+        evidence: { $ref: "#/components/schemas/Evidence" }
+        verdict: { type: string, enum: [fits, does_not_fit, needs_review] }
+        reason: { $ref: "#/components/schemas/Message" }
+        decidedBy: { type: string, enum: [rule, decision_model] }
+    Evidence:
+      type: object
+      required: [kind, id, label]
+      properties:
+        kind: { type: string, enum: [certificate, reference, company, form, document] }
+        id: { type: string }
+        label: { type: string }
+        source: { $ref: "#/components/schemas/Source" }
+    FormKind:
+      type: string
+      enum: [eigenerklaerung, referenzliste]
+    FormDraft:
+      type: object
+      required: [kind, requested, missingFields]
+      properties:
+        kind: { $ref: "#/components/schemas/FormKind" }
+        requested: { type: boolean, description: True if the tender documents ask for this form }
+        missingFields: { type: array, items: { type: string, description: "Message key of a vault field" } }
+        prefilled:
+          type: array
+          description: Fields filled from company documents instead of typed Stammdaten; the expert confirms them before sending
+          items: { $ref: "#/components/schemas/PrefilledField" }
+        references:
+          type: array
+          description: References that go into the Referenzliste for this tender
+          items: { $ref: "#/components/schemas/Evidence" }
+    PrefilledField:
+      type: object
+      required: [field, value, source]
+      properties:
+        field: { type: string, description: "Message key of a vault field" }
+        value: { type: string }
+        source: { $ref: "#/components/schemas/Source" }
+    Company:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        legalForm: { type: string }
+        street: { type: string }
+        zip: { type: string }
+        city: { type: string }
+        registerCourt: { type: string }
+        registerNumber: { type: string }
+        vatId: { type: string }
+        employees: { type: integer, nullable: true }
+        turnover:
+          type: array
+          items: { $ref: "#/components/schemas/TurnoverYear" }
+        contactName: { type: string }
+        contactEmail: { type: string }
+        contactPhone: { type: string }
+    CertificateInput:
+      type: object
+      required: [type, issuer]
+      properties:
+        type: { type: string, example: DIN 14675 }
+        issuer: { type: string }
+        validFrom: { type: string, format: date, nullable: true }
+        validTo: { type: string, format: date, nullable: true }
+        note: { type: string }
+    Certificate:
+      allOf:
+        - $ref: "#/components/schemas/CertificateInput"
+        - type: object
+          required: [id, expiry]
+          properties:
+            id: { type: string, format: uuid }
+            expiry: { type: string, enum: [valid, expiring_soon, expired, no_expiry] }
+    ReferenceInput:
+      type: object
+      required: [projectName, client, trade]
+      properties:
+        projectName: { type: string }
+        client: { type: string }
+        trade: { type: string, example: Brandschutz }
+        valueCents: { type: integer, format: int64, nullable: true }
+        startedOn: { type: string, format: date, nullable: true }
+        finishedOn: { type: string, format: date, nullable: true }
+        description: { type: string }
+        contact: { type: string }
+        approvedForSharing: { type: boolean }
+    Reference:
+      allOf:
+        - $ref: "#/components/schemas/ReferenceInput"
+        - type: object
+          required: [id]
+          properties:
+            id: { type: string, format: uuid }
+    Usage:
+      type: object
+      required: [budgetCents, usedCents, events]
+      properties:
+        budgetCents: { type: integer, format: int64 }
+        usedCents: { type: number, format: double }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/UsageEvent" }
+    UsageEvent:
+      type: object
+      required: [task, model, tokensIn, tokensOut, costCents, at]
+      properties:
+        tenderId: { type: string, format: uuid, nullable: true }
+        task: { type: string }
+        model: { type: string }
+        tokensIn: { type: integer }
+        tokensOut: { type: integer }
+        costCents: { type: number, format: double }
+        at: { type: string, format: date-time }
+    AgentKey:
+      type: string
+      description: Same names as Signal.actor, so the overview and the agent trail show the same cast.
+      enum: [scout, reader, analyst, checker, archivist, assistant]
+      x-enum-varnames: [AgentScout, AgentReader, AgentAnalyst, AgentChecker, AgentArchivist, AgentAssistant]
+    AgentOverview:
+      type: object
+      required: [agents, queue, cost]
+      properties:
+        agents: { type: array, items: { $ref: "#/components/schemas/AgentSummary" } }
+        queue: { type: array, items: { $ref: "#/components/schemas/AgentQueueItem" } }
+        cost: { $ref: "#/components/schemas/AgentCost" }
+    AgentSummary:
+      type: object
+      required: [key, usesModel, running, queued, monthCents, monthCalls]
+      properties:
+        key: { $ref: "#/components/schemas/AgentKey" }
+        usesModel: { type: boolean, description: "false = plain software, never calls a language or decision model" }
+        running: { type: integer }
+        queued: { type: integer }
+        monthCents: { type: number, format: double }
+        monthCalls: { type: integer }
+    AgentQueueItem:
+      type: object
+      required: [jobId, agent, state, stage, done, total, subject, queuedAt, attempts]
+      properties:
+        jobId: { type: string, format: uuid }
+        agent: { $ref: "#/components/schemas/AgentKey" }
+        state: { type: string, enum: [queued, running] }
+        stage: { type: string, description: "Key, e.g. stage.parse" }
+        done: { type: integer }
+        total: { type: integer }
+        subject: { type: string, description: "Tender title or document file name" }
+        tenderId: { type: string, format: uuid, nullable: true }
+        documentId: { type: string, format: uuid, nullable: true }
+        queuedAt: { type: string, format: date-time }
+        attempts: { type: integer }
+    AgentCost:
+      type: object
+      required: [monthCents, todayCents, budgetCents, usedCents, tendersThisMonth]
+      properties:
+        monthCents: { type: number, format: double }
+        todayCents: { type: number, format: double }
+        budgetCents: { type: integer, format: int64 }
+        usedCents: { type: number, format: double }
+        tendersThisMonth: { type: integer, description: "Tenders with at least one model call this month" }
+    TurnoverYear:
+      type: object
+      required: [year, amountCents]
+      properties:
+        year: { type: integer }
+        amountCents: { type: integer, format: int64 }
+    IngestResult:
+      type: object
+      required: [fetched, created, alerts]
+      properties:
+        fetched: { type: integer }
+        created: { type: integer }
+        alerts: { type: integer }
+    DigestResult:
+      type: object
+      required: [sent]
+      properties:
+        sent: { type: integer }

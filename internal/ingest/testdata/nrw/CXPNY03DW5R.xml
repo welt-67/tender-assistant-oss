@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NOTICE_NAT
+	 VERSION="R1.2019">
+	<CONTRACTING_BODY>
+		<ADDRESS_CONTRACTING_BODY>
+			<OFFICIALNAME>Landesbetrieb Straßenbau Nordrhein-Westfalen, Außenstelle Köln</OFFICIALNAME>
+			<ADDRESS>Eumeniusstraße 15-17</ADDRESS>
+			<TOWN>Köln</TOWN>
+			<POSTAL_CODE>50679</POSTAL_CODE>
+			<COUNTRY>DE</COUNTRY>
+			<CONTACT_POINT/>
+			<CONTACT_PERSON/>
+			<PHONE/>
+			<E_MAIL>hauke.schueler@kapellmann.de</E_MAIL>
+			<FAX/>
+			<URL/>
+		</ADDRESS_CONTRACTING_BODY>
+		<ADDRESS_DOCUMENTS>
+			<DOCUMENT_URL/>
+		</ADDRESS_DOCUMENTS>
+		<ADDRESS_TENDERS_REQUEST/>
+		<ADDRESS_GRANTING/>
+	</CONTRACTING_BODY>
+	<OBJECT_CONTRACT>
+		<TITLE>Kiesbergtunnel - Versicherungsmaklerleistungen</TITLE>
+		<REFERENCE_NUMBER>3672/2025 - VM</REFERENCE_NUMBER>
+		<CPV_CODES>
+			<CPV_CODE>66000000-0</CPV_CODE>
+		</CPV_CODES>
+		<TYPE_CONTRACT/>
+		<PLACE_OF_FULLFILMENT>
+			<MAINPLACE/>
+			<ADDITIONAL_PLACES/>
+			<ADDITIONAL_INFORMATION/>
+		</PLACE_OF_FULLFILMENT>
+		<SHORT_DESC>
+			<P>Der AG plant, den Ersatzneubau des Kiesbergtunnels in Wuppertal. Hierbei handelt es sich um ein umfassendes Sanierungs- und Neubauprojekt. Die Instandsetzung ist als umfassen-der Umbau des bestehenden Bauwerks unter Vollsperrung geplant und umfasst insbeson-dere die vollständige Abdichtung des Tunnels, den Rückbau und Neubau der Fahrbahn-platte im bergmännischen Bereich, eine Querschnittsanpassung auf je eine Fahrspur pro Richtung mit schmalem Standstreifen, die komplette Erneuerung der betriebstechnischen Ausstattung (BTA) einschließlich einer Photovoltaikanlage an der Futtermauer West, den Ersatzneubau des Betriebsgebäudes am Ostportal sowie der Brücke Viehhofstraße, Instand-setzungsmaßnahmen an Portalen, Stützmauern, Entwässerung und Regenrückhaltebecken sowie die Erstellung zweier neuer Fluchttreppenhäuser Ost und West. Für die bauliche In-standsetzung wird mit rund zwei Jahren Bauzeit gerechnet, für die Erneuerung der BTA mit einem weiteren Jahr; der Tunnel soll spätestens ab März 2031 rechtzeitig zur BUGA 2031 wieder vollständig für den Verkehr zur Verfügung stehen. Die Umsetzung erfolgt im Rah-men einer integrierten Projektabwicklung (IPA) auf Basis eines Mehrparteien-Allianzvertrags.Da der benachbarte Burgholztunnel während der gesamten Instandsetzungsmaßnahme am Kiesbergtunnel in Betrieb und für den Verkehr über die L418 nutzbar bleiben muss, ist als vorgezogene, bauvorbereitende Maßnahme zur Baufeldfreimachung die Entflechtung des Burgholztunnels vom Kiesbergtunnel erforderlich. Für die Leistung des Ersatzneubaus des Kiesbergtunnels (Hauptmaßnahme) soll eine kombinierte Bauleistungs- und Haftpflichtversicherung abgeschlossen werden, für die dargestellte Entflechtungsmaßnahme ist gemeinsam mit dem AN eine geeignete Versicherungsoption zu entwickeln.   Im Einzelnen benötigt der AG die Unterstützung eines Versicherungsmaklers wie folgt:</P>
+			<P>- Stufe 1: Unterstützung bei der Erstellung eines Versicherungskonzepts.</P>
+			<P>- Stufe 2 (optional): Unterstützung bei der Ausschreibung der konkreten Versicherung.</P>
+			<P>- Stufe 3 (optional): Unterstützung bei der Ausschreibung einer weiteren Versicherung oder einer Vorlaufdeckung.</P>
+			<P>- Stufe 4 (optional): Versicherungsberatung im Zusammenhang mit der Bearbeitung von Schäden, insbesondere im Rahmen des Vertrags- und Abrechnungsmanagements.</P>
+		</SHORT_DESC>
+		<LOT_DIVISION/>
+		<AWARD_CRITERIA_DOC/>
+		<TIME_FRAME>
+			<DATE/>
+			<DAYS/>
+			<MONTH/>
+			<ADDITIONAL_INFO/>
+		</TIME_FRAME>
+		<VARIANTS/>
+		<MULTIPLE_MAINOFFERS_ALLOWED/>
+	</OBJECT_CONTRACT>
+	<LEFTI>
+		<PARTICIPATION_CONDITION/>
+		<SUITABILITY/>
+		<ECONOMIC_FINANCIAL_INFO/>
+		<TECHNICAL_PROFESSIONAL_INFO/>
+		<ADDITIONAL_INFOS/>
+		<MAIN_FINANCING_CONDITION/>
+		<DEPOSITS_GUARANTEES_REQUIRED/>
+		<LEGAL_FORM/>
+	</LEFTI>
+	<PROCEDURE>
+		<PUBLICATION_ID>CXPNY03DW5R</PUBLICATION_ID>
+		<CONTRACTING_RULE>UVGO</CONTRACTING_RULE>
+		<PROCEDURE_TYPE_LABEL>Ex post Veröffentlichung</PROCEDURE_TYPE_LABEL>
+		<TYPE_OF_TENDER>SERVICES</TYPE_OF_TENDER>
+		<PROTECT_CONFIDENTIALITY_OF_DOCUMENTS>
+			<CONFIDENTIALITY_AGREEMENT/>
+			<MEASURES/>
+		</PROTECT_CONFIDENTIALITY_OF_DOCUMENTS>
+		<SUBSEQUENT_REQUEST/>
+		<NB_MIN_LIMIT_CANDIDATE/>
+		<NB_MAX_LIMIT_CANDIDATE/>
+		<CRITERIA_CANDIDATE/>
+		<RECEIPT_TENDER/>
+		<DATE_DISPATCH_INVITATIONS/>
+		<DATE_TENDER_VALID/>
+		<LANGUAGES/>
+		<OPENING_CONDITION/>
+	</PROCEDURE>
+	<COMPLEMENTARY_INFO>
+		<ADDITIONAL_INFOS/>
+		<ADDRESS_MEDIATION/>
+	</COMPLEMENTARY_INFO>
+	<AWARD_CONTRACT>
+		<AWARDED_CONTRACT>
+			<COMPANY>
+				<OFFICIALNAME>LEUE &amp; NILL GmbH + Co. KG</OFFICIALNAME>
+				<TOWN>Dortmund</TOWN>
+				<POSTAL_CODE>44135</POSTAL_CODE>
+				<COUNTRY>DE</COUNTRY>
+			</COMPANY>
+			<REFERENCE/>
+			<ADDITIONAL_INFOS/>
+		</AWARDED_CONTRACT>
+		<AWARD_CONTRACT_TYPE>NEGOTIATED_TENDER</AWARD_CONTRACT_TYPE>
+	</AWARD_CONTRACT>
+</NOTICE_NAT>

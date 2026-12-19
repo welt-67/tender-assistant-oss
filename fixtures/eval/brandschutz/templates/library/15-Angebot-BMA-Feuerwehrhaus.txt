@@ -1,0 +1,17 @@
+{{c:name}}
+Angebotsschreiben
+
+Vergabestelle: Gemeinde Musterbach (fiktiv)
+Maßnahme: Brandmeldeanlage Feuerwehrhaus Musterbach-Nord
+Vergabenummer: MB-2025-017
+CPV: 45312100, 31625200
+Angebotsdatum: {{date:-250}}
+
+Sehr geehrte Damen und Herren,
+hiermit bieten wir die ausgeschriebenen Leistungen gemäß Leistungsverzeichnis an.
+
+Angebotssumme: 152.400,00 EUR netto
+Ausführung: Lieferung, Montage und Inbetriebnahme von 140 Meldern, Brandmelderzentrale, Feuerwehr-Peripherie.
+
+Mit freundlichen Grüßen
+{{c:managingDirector}}

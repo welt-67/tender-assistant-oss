@@ -1,0 +1,692 @@
+{
+  "app": {
+    "name": "Ausschreibungsassistent",
+    "disclaimer": "Dieses Werkzeug bereitet vor, Sie entscheiden. Keine Rechtsberatung. Angaben immer mit den Vergabeunterlagen abgleichen.",
+    "loading": "Lädt …",
+    "retry": "Erneut versuchen",
+    "logout": "Abmelden",
+    "demoMode": "Demo-Modus (ohne Anmeldung)"
+  },
+  "nav": {
+    "inbox": "Eingang",
+    "tenders": "Meine Ausschreibungen",
+    "documents": "Dokumente",
+    "vault": "Nachweise",
+    "settings": "Einstellungen"
+  },
+  "common": {
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "cancel": "Abbrechen",
+    "add": "Hinzufügen",
+    "delete": "Löschen",
+    "close": "Schließen",
+    "none": "–",
+    "yes": "Ja",
+    "no": "Nein",
+    "mandatory": "Pflicht",
+    "optional": "Optional"
+  },
+  "inbox": {
+    "title": "Eingang",
+    "empty": "Noch keine passenden Ausschreibungen. Prüfen Sie Ihr Profil unter Einstellungen.",
+    "deadline": "Angebotsfrist",
+    "daysLeft_one": "noch {{count}} Tag",
+    "daysLeft_other": "noch {{count}} Tage",
+    "expired": "abgelaufen",
+    "value": "Geschätzter Wert",
+    "save": "Merken und öffnen",
+    "open": "Öffnen",
+    "notRelevant": "Nicht relevant",
+    "markedIrrelevant": "Als nicht relevant markiert",
+    "portal": "Zur Bekanntmachung",
+    "adminIngest": "Bekanntmachungen jetzt abrufen (Demo)",
+    "adminDigest": "Tages-E-Mail jetzt senden (Demo)",
+    "ingestResult": "{{fetched}} abgerufen, {{created}} neu, {{alerts}} Treffer",
+    "digestResult": "{{sent}} E-Mail(s) versendet (lokal: Mailpit)"
+  },
+  "fit": {
+    "title": "Geprüfte Nachweise",
+    "matches": "Nachweisart passt.",
+    "scope_match": "Deckt {{have}} ab, gefordert: {{want}}.",
+    "scope_mismatch": "Deckt nur {{have}} ab, gefordert: {{want}}.",
+    "scope_unknown": "Unklar, ob der Nachweis {{want}} abdeckt.",
+    "decision_fits": "Entscheidungsmodell: passt ({{percent}} %).",
+    "decision_rejects": "Entscheidungsmodell: passt nicht ({{percent}} %).",
+    "decision_unsure": "Entscheidungsmodell unsicher ({{percent}} %). Bitte prüfen.",
+    "newer_chosen": "Ein neuerer Nachweis wurde gewählt.",
+    "too_old": "Älter als {{years}} Jahre.",
+    "too_small": "Auftragswert {{value}} unter den geforderten {{minValue}}.",
+    "value_unknown": "Auftragswert unbekannt, Mindestwert bitte prüfen.",
+    "verdict": {
+      "fits": "passt",
+      "does_not_fit": "passt nicht",
+      "needs_review": "prüfen"
+    },
+    "by": {
+      "rule": "Regel",
+      "decision_model": "Entscheidungsmodell"
+    },
+    "decision_likely_fits": "Entscheidungsmodell: passt wahrscheinlich ({{percent}} %). Bitte bestätigen.",
+    "decision_likely_rejects": "Entscheidungsmodell: passt wahrscheinlich nicht ({{percent}} %). Bitte bestätigen.",
+    "unsure_reading": "Passt, aber der Wert wurde unsicher gelesen. Bitte im Dokument prüfen.",
+    "date_unknown": "Fertigstellung unbekannt, Zeitraum bitte prüfen.",
+    "label": "Passung",
+    "high": "hoch",
+    "medium": "mittel",
+    "low": "gering"
+  },
+  "reason": {
+    "region": "Region {{nuts}}",
+    "cpv": "CPV {{code}}",
+    "keyword": "Stichwort „{{keyword}}“"
+  },
+  "procedure": {
+    "open": "Offenes Verfahren",
+    "restricted": "Nicht offenes Verfahren",
+    "negotiated": "Verhandlungsvergabe",
+    "public_vob": "Öffentliche Ausschreibung (VOB/A)",
+    "limited_vob": "Beschränkte Ausschreibung (VOB/A)",
+    "public": "Öffentliche Ausschreibung",
+    "limited": "Beschränkte Ausschreibung",
+    "other": "Sonstiges Verfahren"
+  },
+  "analysis": {
+    "no_documents": "Keine Unterlagen",
+    "queued": "Analyse wartet",
+    "running": "Analyse läuft",
+    "done": "Analysiert",
+    "failed": "Analyse fehlgeschlagen"
+  },
+  "stage": {
+    "none": "",
+    "queued": "In der Warteschlange",
+    "parse": "Dokumente lesen ({{done}}/{{total}})",
+    "extract": "Angaben herausziehen ({{done}}/{{total}})",
+    "done": "Fertig",
+    "match": "Nachweise abgleichen"
+  },
+  "tenders": {
+    "title": "Meine Ausschreibungen",
+    "empty": "Noch keine gemerkten Ausschreibungen. Im Eingang auf „Merken“ tippen.",
+    "notFound": "Ausschreibung nicht gefunden."
+  },
+  "tender": {
+    "tabs": {
+      "overview": "Überblick",
+      "review": "Prüfen",
+      "files": "Unterlagen"
+    },
+    "buyer": "Auftraggeber",
+    "deadline": "Angebotsfrist",
+    "value": "Geschätzter Wert",
+    "reference": "Vergabenummer",
+    "noFacts": "Noch keine Angaben. Laden Sie die Vergabeunterlagen unter „Dokumente“ hoch.",
+    "reviewBanner": "Bitte mit dem Dokument abgleichen: Diese Angabe ist unsicher.",
+    "confirmed": "Geprüft",
+    "confirm": "Als geprüft markieren",
+    "source": "{{filename}}, S. {{page}}",
+    "sourceTitle": "Quelle: {{filename}}, Seite {{page}} von {{pages}}",
+    "statusLabel": "Stand:",
+    "statusHint": "Abgegebene, gewonnene und verlorene Angebote werden automatisch mit neuen Ausschreibungen verglichen.",
+    "submittedAt": "Abgegeben am {{date}}",
+    "daysToSubmit_one": "Tag bis zur Abgabe",
+    "daysToSubmit_other": "Tage bis zur Abgabe",
+    "sourceShort": "Quelle S. {{page}}"
+  },
+  "fact": {
+    "group": {
+      "deadlines": "Fristen",
+      "submission": "Abgabe",
+      "eligibility": "Eignung",
+      "award": "Zuschlag",
+      "contract": "Vertrag",
+      "contact": "Kontakt"
+    },
+    "kind": {
+      "deadline_offer": "Angebotsfrist",
+      "deadline_questions": "Frist für Bieterfragen",
+      "deadline_binding": "Bindefrist",
+      "execution_period": "Ausführungszeitraum",
+      "submission_form": "Form der Abgabe",
+      "award_criterion": "Zuschlagskriterium",
+      "reference_requirement": "Referenzen",
+      "certificate_requirement": "Nachweis / Zertifikat",
+      "insurance_requirement": "Versicherung",
+      "turnover_requirement": "Mindestumsatz",
+      "required_form": "Formblatt",
+      "contract_penalty": "Vertragsstrafe",
+      "warranty": "Mängelansprüche (Verjährung)",
+      "contact": "Ansprechpartner"
+    },
+    "value": {
+      "at": "{{at}}",
+      "period": "{{from}} bis {{to}}",
+      "mode_electronic": "elektronisch",
+      "mode_paper": "schriftlich (Papier)",
+      "award": "{{name}}: {{weight}} %",
+      "references": "{{count}} Referenzen",
+      "referencesYears": "aus den letzten {{years}} Jahren",
+      "referencesMin": "je mind. {{minValue}}",
+      "certificate": "{{type}}",
+      "insurance": "{{kind}}, Deckung mind. {{minCoverage}}",
+      "turnover": "mind. {{minAnnual}} pro Jahr",
+      "form": "{{name}}",
+      "penalty": "{{perDay}} % je Werktag, max. {{max}} %",
+      "warranty": "{{years}} Jahre",
+      "text": "{{text}}"
+    }
+  },
+  "checklist": {
+    "overall": {
+      "ready": "Alle erkannten Anforderungen haben einen Nachweis",
+      "gaps": "Es fehlen Nachweise",
+      "cannot_assess": "Einige Anforderungen bitte selbst prüfen",
+      "no_requirements": "Noch keine Anforderungen erkannt"
+    },
+    "counts": "{{ok}} vorhanden · {{missing}} fehlt · {{expiring}} läuft ab · {{unclear}} prüfen",
+    "status": {
+      "ok": "Nachweis vorhanden",
+      "missing": "Nachweis fehlt",
+      "expiring": "Läuft vor Frist ab",
+      "unclear": "Selbst prüfen"
+    },
+    "evidence": "Nachweis: {{labels}}",
+    "fix": {
+      "add_certificate": "Nachweis hinzufügen",
+      "add_reference": "Referenz hinzufügen",
+      "edit_company": "Firmendaten ergänzen",
+      "download_form": "Formular vorbefüllen"
+    },
+    "hint": "Die Liste zeigt erkannte Anforderungen und Ihre Nachweise. Sie ersetzt keine Prüfung der Vergabeunterlagen.",
+    "fromDocuments": "Gefunden in:"
+  },
+  "req": {
+    "certificate": "{{type}}",
+    "insurance": "{{kind}} (Deckung mind. {{minCoverage}})",
+    "reference": "{{count}} Referenzen",
+    "turnover": "Mindestumsatz {{minAnnual}} in {{years}} Jahren",
+    "form": "Formblatt: {{name}}",
+    "other": "Sonstige Anforderung",
+    "reference_scope": "{{count}} Referenzen: {{scope}}"
+  },
+  "detail": {
+    "evidence_found": "Nachweis gefunden.",
+    "no_evidence": "Für diese Anforderung gibt es noch keinen Nachweis.",
+    "expired": "Nachweis abgelaufen am {{validTo}}.",
+    "expires_before_deadline": "Gültig bis {{validTo}}, Angebotsfrist {{deadline}}.",
+    "check_coverage": "Nachweis vorhanden. Bitte Deckungssumme prüfen (mind. {{minCoverage}}).",
+    "references_found": "{{have}} passende Referenzen gefunden (benötigt: {{need}}).",
+    "references_short": "Nur {{have}} von {{need}} passenden Referenzen gefunden.",
+    "no_turnover": "Keine Umsatzzahlen im Tresor.",
+    "turnover_years_missing": "Umsatz für {{have}} von {{need}} Jahren hinterlegt.",
+    "turnover_below": "Umsatz in {{years}} Jahr(en) unter der Mindestgrenze.",
+    "form_prefill": "Kann aus dem Tresor vorbefüllt werden.",
+    "check_manually": "Bitte anhand der Unterlagen selbst prüfen.",
+    "coverage_ok": "Deckungssumme {{coverage}} erfüllt die geforderten {{minCoverage}}.",
+    "coverage_below": "Deckungssumme {{coverage}} liegt unter den geforderten {{minCoverage}}.",
+    "fit_review": "Ein Nachweis ist vorhanden, aber ob er inhaltlich passt, ist unklar. Bitte prüfen.",
+    "no_fitting_evidence": "Vorhandene Nachweise decken diese Anforderung nicht ab.",
+    "references_review": "{{have}} Referenzen passen sicher, {{review}} weitere bitte prüfen (benötigt: {{need}})."
+  },
+  "documents": {
+    "upload": "Vergabeunterlagen hierher ziehen oder auswählen",
+    "uploadHint": "PDF, DOCX, TXT oder ZIP. Die Unterlagen laden Sie selbst vom Vergabeportal herunter.",
+    "uploading": "Wird hochgeladen …",
+    "pages_one": "{{count}} Seite",
+    "pages_other": "{{count}} Seiten",
+    "status": {
+      "uploaded": "hochgeladen",
+      "parsed": "gelesen",
+      "failed": "nicht lesbar"
+    },
+    "empty": "Noch keine Dokumente.",
+    "keptHint": "Hochgeladene Dokumente bleiben dauerhaft unter „Dokumente“ verfügbar.",
+    "uploadMore": "Weitere Unterlagen hochladen (z. B. Nachträge)"
+  },
+  "package": {
+    "intro": "Vorbefüllte Entwürfe aus Ihrem Nachweis-Tresor. Vor der Abgabe vollständig prüfen und im Portal selbst einreichen.",
+    "requested": "In den Unterlagen gefordert",
+    "notRequested": "Nicht ausdrücklich gefordert",
+    "download": "Entwurf herunterladen (DOCX)",
+    "missing": "Fehlt im Tresor: {{fields}}",
+    "portal": "Zum Vergabeportal",
+    "kind": {
+      "eigenerklaerung": "Eigenerklärung zur Eignung",
+      "referenzliste": "Referenzliste"
+    },
+    "title": "Formulare",
+    "prefilledFrom": "Aus Ihren Dokumenten vorbefüllt (bitte prüfen):",
+    "referencesChosen": "Für diese Ausschreibung ausgewählte Referenzen:",
+    "fromVault": "aus dem Tresor"
+  },
+  "vault": {
+    "title": "Nachweis-Tresor",
+    "company": {
+      "title": "Unternehmen",
+      "name": "Firma",
+      "legalForm": "Rechtsform",
+      "street": "Straße",
+      "zip": "PLZ",
+      "city": "Ort",
+      "address": "Anschrift",
+      "registerCourt": "Registergericht",
+      "registerNumber": "Registernummer",
+      "vatId": "USt-IdNr.",
+      "employees": "Beschäftigte",
+      "turnover": "Umsatz (Jahr: Betrag in EUR, eine Zeile je Jahr)",
+      "contactName": "Ansprechpartner",
+      "contactEmail": "E-Mail",
+      "contactPhone": "Telefon",
+      "contact": "Ansprechpartner"
+    },
+    "certificates": {
+      "title": "Zertifikate und Nachweise",
+      "type": "Art (z. B. DIN 14675)",
+      "issuer": "Aussteller",
+      "validFrom": "Gültig ab (JJJJ-MM-TT)",
+      "validTo": "Gültig bis (JJJJ-MM-TT)",
+      "note": "Notiz",
+      "until": "gültig bis {{date}}",
+      "noExpiry": "ohne Ablauf",
+      "expiry": {
+        "valid": "gültig",
+        "expiring_soon": "läuft bald ab",
+        "expired": "abgelaufen",
+        "no_expiry": "unbefristet"
+      }
+    },
+    "references": {
+      "title": "Referenzen",
+      "projectName": "Bauvorhaben",
+      "client": "Auftraggeber",
+      "trade": "Gewerk",
+      "value": "Auftragswert (EUR)",
+      "startedOn": "Beginn (JJJJ-MM-TT)",
+      "finishedOn": "Fertigstellung (JJJJ-MM-TT)",
+      "description": "Beschreibung",
+      "contact": "Ansprechpartner beim Auftraggeber",
+      "approved": "Darf in Referenzlisten genannt werden",
+      "shared": "freigegeben",
+      "notShared": "nicht freigegeben"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profile": "Suchprofil",
+    "cpv": "CPV-Codes (Anfang genügt, durch Komma getrennt)",
+    "nuts": "Regionen (NUTS, z. B. DEA = NRW)",
+    "keywords": "Stichwörter",
+    "valueMin": "Auftragswert ab (EUR)",
+    "valueMax": "Auftragswert bis (EUR)",
+    "digestEmail": "Tägliche E-Mail an",
+    "usage": "Verbrauch",
+    "budget": "{{used}} von {{budget}} KI-Budget verbraucht",
+    "events": "Letzte KI-Aufrufe",
+    "event": "{{at}} · {{task}} · {{tokens}} Tokens · {{cost}}"
+  },
+  "error": {
+    "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "not_found": "Nicht gefunden.",
+    "unauthenticated": "Bitte erneut anmelden.",
+    "budget_exceeded": "Das KI-Budget Ihres Unternehmens ist aufgebraucht. Bitte melden Sie sich bei uns.",
+    "pipeline": "Die Analyse ist fehlgeschlagen. Laden Sie die Unterlagen erneut hoch oder prüfen Sie sie manuell.",
+    "no_supported_files": "Keine unterstützten Dateien gefunden (PDF, DOCX, TXT, ZIP).",
+    "bad_request": "Eingabe unvollständig oder ungültig.",
+    "forbidden": "Nicht erlaubt.",
+    "internal": "Serverfehler. Bitte später erneut versuchen.",
+    "not_adoptable": "Diese Angabe kann nicht (erneut) übernommen werden.",
+    "chat_unavailable": "Der Assistent ist gerade nicht verfügbar.",
+    "chat_failed": "Der Assistent konnte nicht antworten. Bitte erneut versuchen.",
+    "chat_no_pending": "Diese Änderung wurde schon entschieden.",
+    "source_field_missing": "Pflichtfeld fehlt:",
+    "source_unknown_kind": "Diese Quellenart gibt es nicht.",
+    "source_key_missing": "Auf dem Server ist kein Schlüssel für Zugangsdaten eingerichtet (SOURCE_SECRET_KEY). Bitte beim Betrieb melden.",
+    "source_unreachable": "Verbindung fehlgeschlagen. Bitte Adresse und Zugangsdaten prüfen. Meldung:"
+  },
+  "tenderStatus": {
+    "preparing": "In Vorbereitung",
+    "submitted": "Abgegeben",
+    "won": "Gewonnen",
+    "lost": "Nicht erhalten",
+    "dropped": "Nicht abgegeben"
+  },
+  "similar": {
+    "title": "Ähnliche frühere Angebote",
+    "fromLibrary": "Früheres Angebot (Dokument)",
+    "cpv": "gleiche CPV {{code}}",
+    "terms": "gemeinsame Begriffe: {{terms}}",
+    "buyer": "gleicher Auftraggeber"
+  },
+  "scan": {
+    "proofs": "Genannte Nachweise:",
+    "similar": "Ähnlich zu Ihren früheren Angeboten:",
+    "status": {
+      "available": "vorhanden",
+      "expired": "abgelaufen",
+      "missing": "fehlt"
+    }
+  },
+  "library": {
+    "title": "Dokumente",
+    "intro": "Laden Sie Zertifikate, Versicherungsbestätigungen, Referenzschreiben und frühere Angebote einmal hoch. Sie bleiben hier gespeichert, werden ausgewertet und automatisch für jede neue Ausschreibung genutzt.",
+    "upload": "Firmendokumente hierher ziehen oder auswählen",
+    "uploadHint": "PDF, DOCX, TXT oder ZIP. Gleiche Dateien werden nur einmal gespeichert.",
+    "company": "Firmendokumente",
+    "tenderDocs": "Vergabeunterlagen Ihrer Ausschreibungen",
+    "emptyCompany": "Noch keine Firmendokumente.",
+    "emptyTender": "Noch keine Vergabeunterlagen hochgeladen.",
+    "uploadedAt": "hochgeladen am {{date}}",
+    "openTender": "Zur Ausschreibung: {{title}}",
+    "nothingFound": "Keine wiederverwendbaren Angaben erkannt.",
+    "reviewBanner": "Unsicher erkannt. Bitte prüfen; bis dahin wird diese Angabe nicht automatisch genutzt.",
+    "adopt": "In Nachweise übernehmen",
+    "adopted": "In Nachweisen",
+    "delete": "Dokument löschen",
+    "category": {
+      "tender": "Vergabeunterlagen",
+      "certificate": "Zertifikat",
+      "insurance": "Versicherung",
+      "reference": "Referenz",
+      "past_bid": "Früheres Angebot",
+      "other": "Sonstiges"
+    },
+    "kind": {
+      "certificate": "Zertifikat",
+      "insurance": "Versicherung",
+      "reference": "Referenz",
+      "turnover": "Umsatz",
+      "past_bid": "Früheres Angebot"
+    },
+    "value": {
+      "coverage": "Deckung {{coverage}}",
+      "finished": "fertig {{finishedOn}}",
+      "turnover": "{{year}}: {{amount}}",
+      "submitted": "abgegeben {{submittedOn}}",
+      "validTo": "gültig bis {{validTo}}"
+    },
+    "syncedFrom": "aus {{source}}: {{path}} · übernommen am {{date}}"
+  },
+  "agents": {
+    "running_one": "1 Agent arbeitet",
+    "running_other": "{{count}} Agenten arbeiten",
+    "idle": "Agenten bereit",
+    "title": "Ihr Agenten-Team",
+    "lead": "Wer gerade woran arbeitet, wer wartet und was die KI diesen Monat gekostet hat.",
+    "working": "In Arbeit",
+    "spend": "KI-Kosten diesen Monat",
+    "today": "heute {{cost}}",
+    "perTender": "rund {{cost}} je Ausschreibung",
+    "budget": "Pilotbudget: {{used}} von {{budget}} verbraucht",
+    "team": "Das Team",
+    "queue": "Warteschlange",
+    "queueEmpty": "Niemand wartet. Neue Unterlagen werden sofort bearbeitet.",
+    "stateRunning": "arbeitet",
+    "stateQueued_one": "1 Auftrag wartet",
+    "stateQueued_other": "{{count}} Aufträge warten",
+    "stateIdle": "bereit",
+    "usesModel": "KI-Modell · {{cost}} diesen Monat · {{calls}} Aufrufe",
+    "noModel": "Reine Software · kostet nichts",
+    "position": "Nr. {{n}}",
+    "attempt": "Versuch {{n}}",
+    "since": "seit {{at}}",
+    "persona": {
+      "scout": {
+        "does": "Durchsucht jeden Morgen die Vergabeplattformen in NRW und meldet, was zu Ihrem Profil passt.",
+        "motto": "Steht vor allen anderen auf."
+      },
+      "reader": {
+        "does": "Öffnet jede PDF- und Word-Datei und legt die Seiten für das Team bereit.",
+        "motto": "Liest alles, auch das Kleingedruckte."
+      },
+      "analyst": {
+        "does": "Zieht Fristen, Eignungskriterien und Pflichtnachweise heraus, immer mit Seite und Zitat.",
+        "motto": "Ohne Quelle sagt er nichts."
+      },
+      "checker": {
+        "does": "Hakt jede Anforderung gegen Ihre Nachweise ab und markiert, was noch fehlt.",
+        "motto": "Lässt nichts durchrutschen."
+      },
+      "archivist": {
+        "does": "Liest Zertifikate und Referenzen ein und sucht für jede Anforderung das passende Dokument.",
+        "motto": "Weiß, wo jedes Blatt liegt."
+      },
+      "assistant": {
+        "does": "Beantwortet Fragen in der Seitenleiste und ändert nur, was Sie freigeben.",
+        "motto": "Fragt lieber einmal mehr nach."
+      }
+    },
+    "waiting_one": "1 Auftrag wartet",
+    "waiting_other": "{{count}} Aufträge warten",
+    "stateWaiting": "wartet",
+    "waitingTitle": "In der Warteschlange",
+    "next": "Als Nächstes: {{name}}",
+    "nobody": "Gerade niemand"
+  },
+  "agent": {
+    "reader": "Lena, Leserin",
+    "analyst": "Theo, Analyst",
+    "checker": "Petra, Prüferin",
+    "archivist": "Ali, Archivar",
+    "user": "Sie",
+    "scout": "Sven, Suchagent",
+    "assistant": "Klara, Assistentin"
+  },
+  "briefing": {
+    "count_one": "Eine Ausschreibung passt zu Ihrem Profil.",
+    "count_other": "{{count}} Ausschreibungen passen zu Ihrem Profil.",
+    "soon_one": "Eine davon endet in den nächsten 14 Tagen.",
+    "soon_other": "{{count}} davon enden in den nächsten 14 Tagen.",
+    "complete_one": "Bei einer liegen alle genannten Nachweise schon vor.",
+    "complete_other": "Bei {{count}} liegen alle genannten Nachweise schon vor.",
+    "similar_one": "Eine ähnelt einem Ihrer früheren Angebote.",
+    "similar_other": "{{count}} ähneln Ihren früheren Angeboten."
+  },
+  "row": {
+    "days_one": "Tag",
+    "days_other": "Tage",
+    "proofsHave_one": "1 Nachweis vorhanden",
+    "proofsHave_other": "{{count}} Nachweise vorhanden",
+    "proofsMissing_one": "1 Nachweis fehlt",
+    "proofsMissing_other": "{{count}} Nachweise fehlen",
+    "similar": "ähnlich: {{title}}",
+    "dismiss": "Nicht relevant"
+  },
+  "trail": {
+    "title": "Arbeitsspur",
+    "empty": "Noch nichts passiert. Laden Sie Unterlagen hoch, dann legen die Agenten los.",
+    "uploaded": "{{filename}} hochgeladen",
+    "parseFailed": "{{filename}} ist nicht lesbar",
+    "parsed_one": "{{filename}} gelesen, 1 Seite",
+    "parsed_other": "{{filename}} gelesen, {{count}} Seiten",
+    "parsedShort_one": "1 Seite gelesen",
+    "parsedShort_other": "{{count}} Seiten gelesen",
+    "parsing": "liest {{filename}} …",
+    "extracting": "zieht Angaben heraus ({{done}}/{{total}}) …",
+    "extracted": "{{count}} Angaben mit Fundstelle gefunden",
+    "extractedUnsure": "{{count}} Angaben gefunden, {{unsure}} davon unsicher",
+    "checkedOk": "Mit Ihren Nachweisen abgeglichen: alles vorhanden",
+    "checkedGaps_one": "Mit Ihren Nachweisen abgeglichen: 1 Lücke",
+    "checkedGaps_other": "Mit Ihren Nachweisen abgeglichen: {{count}} Lücken",
+    "libraryMatch_one": "1 Anforderung mit einem Ihrer Dokumente belegt",
+    "libraryMatch_other": "{{count}} Anforderungen mit Ihren Dokumenten belegt",
+    "similar_one": "Ähnliches früheres Angebot gefunden: {{title}}",
+    "similar_other": "{{count}} ähnliche frühere Angebote gefunden, z. B. {{title}}",
+    "confirmed_one": "1 Angabe bestätigt",
+    "confirmed_other": "{{count}} Angaben bestätigt",
+    "status": "Stand gesetzt: {{status}}",
+    "classifying": "ordnet das Dokument ein …",
+    "classified_one": "als {{category}} erkannt, 1 Angabe gefunden",
+    "classified_other": "als {{category}} erkannt, {{count}} Angaben gefunden",
+    "fit": "Nachweise abgeglichen: {{fits}} passen, {{rejected}} verworfen, {{review}} zu prüfen"
+  },
+  "readiness": {
+    "ready": "Alle erkannten Nachweise vorhanden",
+    "gaps_one": "1 Lücke bei den Nachweisen",
+    "gaps_other": "{{count}} Lücken bei den Nachweisen",
+    "cannot_assess": "Einige Anforderungen bitte selbst prüfen",
+    "no_requirements": "Noch keine Anforderungen erkannt"
+  },
+  "review": {
+    "needsYou_one": "Stelle braucht Sie",
+    "needsYou_other": "Stellen brauchen Sie",
+    "allClear": "Nichts offen",
+    "empty": "Nichts offen. Die Agenten melden sich, wenn sich etwas ändert.",
+    "prev": "Vorherige Stelle",
+    "next": "Nächste Stelle",
+    "keys": "← → springen, Enter bestätigt",
+    "readBy": "Vom Analysten gelesen, Sicherheit {{confidence}} %",
+    "confirm": "Stimmt",
+    "later": "Später",
+    "showAll": "Alle Anforderungen ({{count}})",
+    "hideAll": "Anforderungen ausblenden",
+    "reason": {
+      "unsure": "Unsicher gelesen. Bitte im Dokument prüfen.",
+      "missing": "Dafür liegt noch kein Nachweis vor.",
+      "unclear": "Das kann der Prüfer nicht allein beurteilen.",
+      "expiring": "Ihr Nachweis läuft vor der Frist ab.",
+      "deadline": "Frist bitte einmal bestätigen."
+    }
+  },
+  "overview": {
+    "emptyLead": "Laden Sie die Vergabeunterlagen hoch. Die Agenten lesen sie sofort und markieren, was Sie prüfen sollten.",
+    "eligibility": "Eignung (Pflicht)",
+    "similar": "Ähnliche frühere Angebote",
+    "more": "{{count}} Angaben insgesamt, jede mit Fundstelle. Unsichere und fehlende finden Sie unter „Prüfen“."
+  },
+  "upload": {
+    "stage": {
+      "uploading": "hochladen",
+      "reading": "lesen",
+      "analysing": "analysieren",
+      "done": "fertig",
+      "failed": "nicht lesbar"
+    },
+    "unreadable": "Nicht lesbar. Ist es ein Scan oder passwortgeschützt?",
+    "doneDetail": "{{pages}} S., {{count}} Angaben"
+  },
+  "page": {
+    "of": "Seite {{page}} von {{pages}}",
+    "quoteNotFound": "Die Fundstelle steht nicht wörtlich auf dieser Seite. Bitte im Original prüfen."
+  },
+  "scope": {
+    "fire_alarm": "Brandmeldeanlagen",
+    "sprinkler": "Sprinkleranlagen",
+    "smoke_vent": "Rauch- und Wärmeabzug",
+    "voice_alarm": "Sprachalarmanlagen",
+    "gas_extinguishing": "Gaslöschanlagen",
+    "extinguisher": "Feuerlöscher"
+  },
+  "chat": {
+    "open": "Assistent",
+    "title": "Assistent",
+    "close": "Assistent schließen",
+    "scopeTender": "Zu dieser Ausschreibung",
+    "scopeAll": "Alle Ausschreibungen und Dokumente",
+    "history": "Verlauf",
+    "new": "Neu",
+    "noHistory": "Noch keine Chats.",
+    "untitled": "Ohne Titel",
+    "intro": "Fragen Sie nach Fristen, Nachweisen oder Stellen in den Unterlagen. Ich antworte mit Quelle.",
+    "suggest": {
+      "deadline": "Wo steht die Angebotsfrist?",
+      "missing": "Welche Nachweise fehlen noch?",
+      "penalty": "Was steht zur Vertragsstrafe?",
+      "week": "Welche Abgaben sind in den nächsten 7 Tagen?",
+      "open": "Welche Ausschreibungen sind in Vorbereitung?",
+      "won": "Welche Ausschreibungen haben wir gewonnen?"
+    },
+    "tool": {
+      "list_tenders": "Ausschreibungen durchgesehen",
+      "get_tender": "Ausschreibung gelesen",
+      "get_checklist": "Checkliste geprüft",
+      "search_documents": "Unterlagen durchsucht",
+      "read_page": "Seite gelesen",
+      "set_tender_status": "Status geändert"
+    },
+    "thinking": "Denkt nach…",
+    "approve": {
+      "set_tender_status": "Status auf „{{status}}“ setzen?",
+      "generic": "Diese Änderung ausführen?"
+    },
+    "confirm": "Bestätigen",
+    "decline": "Ablehnen",
+    "placeholder": "Frage stellen…",
+    "send": "Senden",
+    "disclaimer": "KI-Antworten können Fehler enthalten. Keine Rechtsberatung, bitte Quellen prüfen.",
+    "outcome": {
+      "step_limit": "Ich habe zu viele Schritte gebraucht. Bitte die Frage enger stellen.",
+      "deadline": "Das hat zu lange gedauert. Bitte erneut versuchen.",
+      "budget_exceeded": "Das KI-Budget Ihres Unternehmens ist aufgebraucht.",
+      "failed": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "cancelled": "Abgebrochen."
+    }
+  },
+  "sources": {
+    "title": "Verbundene Ablagen",
+    "intro": "Verbinden Sie Ihre Dateiablage, damit neue und geänderte Nachweise automatisch hier landen und ausgewertet werden: Netzlaufwerk (SMB), NFS, S3-Speicher oder SharePoint. Nur lesender Zugriff; gelöschte Dateien in der Ablage bleiben hier erhalten.",
+    "add": "Ablage verbinden",
+    "connectTitle": "Ablage verbinden",
+    "connect": "Verbindung testen und speichern",
+    "testing": "Verbindung wird getestet …",
+    "name": "Name in der Übersicht",
+    "interval": "Abgleich alle … Minuten (mindestens 5)",
+    "secretHint": "Passwörter und Schlüssel werden verschlüsselt gespeichert und nie wieder angezeigt. Am besten ein eigenes Konto nur mit Leserechten anlegen.",
+    "syncNow": "Jetzt abgleichen",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "disconnect": "Trennen",
+    "paused": "pausiert",
+    "lastSync": "Letzter Abgleich {{at}}: {{imported}} neu, {{unchanged}} unverändert, {{skipped}} übersprungen",
+    "deferred_one": "1 Datei folgt beim nächsten Abgleich.",
+    "deferred_other": "{{count}} Dateien folgen beim nächsten Abgleich.",
+    "failedFiles_one": "1 Datei konnte nicht gelesen werden.",
+    "failedFiles_other": "{{count}} Dateien konnten nicht gelesen werden.",
+    "documents_one": "1 Dokument aus dieser Ablage",
+    "documents_other": "{{count}} Dokumente aus dieser Ablage",
+    "status": {
+      "never": "wartet auf ersten Abgleich",
+      "running": "gleicht ab …",
+      "ok": "aktuell",
+      "failed": "Fehler",
+      "budget": "KI-Budget aufgebraucht"
+    },
+    "kind": {
+      "nfs": "NFS-Freigabe",
+      "s3": "S3-Speicher",
+      "sharepoint": "SharePoint",
+      "smb": "Netzlaufwerk (SMB)"
+    },
+    "help": {
+      "smb": "Windows-Freigabe oder NAS. Der Server muss die Freigabe erreichen können (gleiches Netz oder VPN).",
+      "s3": "AWS S3 oder ein S3-kompatibler Speicher (z. B. Hetzner, IONOS, MinIO). Zugangsschlüssel mit Leserecht auf den Bucket.",
+      "sharepoint": "Dokumentbibliothek einer SharePoint-Website. Benötigt eine App-Registrierung in Microsoft Entra ID mit der Anwendungsberechtigung Sites.Selected (Lesen) für diese Website.",
+      "nfs": "NFSv4-Export eines NAS oder Servers. Der Server muss den Export erreichen können (gleiches Netz oder VPN). Zugriff ohne Passwort, nur über die Freigabe-Regeln des NAS."
+    },
+    "field": {
+      "host": "Server",
+      "port": "Port",
+      "share": "Freigabe",
+      "folder": "Ordner (optional)",
+      "domain": "Domäne (optional)",
+      "username": "Benutzer",
+      "password": "Passwort",
+      "endpoint": "Endpunkt",
+      "region": "Region",
+      "bucket": "Bucket",
+      "prefix": "Ordner/Präfix (optional)",
+      "accessKeyId": "Access Key ID",
+      "secretAccessKey": "Secret Access Key",
+      "siteUrl": "Website-Adresse",
+      "library": "Dokumentbibliothek (leer = Standard)",
+      "tenantId": "Verzeichnis-ID (Tenant)",
+      "clientId": "Anwendungs-ID (Client)",
+      "clientSecret": "Geheimer Clientschlüssel",
+      "export": "Export-Pfad",
+      "uid": "Benutzer-ID (optional)",
+      "gid": "Gruppen-ID (optional)"
+    },
+    "duplicates_one": "1 Datei war schon in der Bibliothek und wurde nicht doppelt gespeichert.",
+    "duplicates_other": "{{count}} Dateien waren schon in der Bibliothek und wurden nicht doppelt gespeichert."
+  }
+}

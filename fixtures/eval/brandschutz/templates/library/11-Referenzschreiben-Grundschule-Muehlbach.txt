@@ -1,0 +1,12 @@
+Gemeinde Beispielfeld (fiktiv) – Gebäudemanagement
+Referenzschreiben
+
+Auftraggeber: Gemeinde Beispielfeld (fiktiv)
+Auftragnehmer: {{c:name}}
+Bauvorhaben: Brandmeldeanlage Grundschule Am Mühlbach
+Gewerk: Brandmeldeanlage nach DIN 14675
+Auftragssumme: 186.400 EUR netto
+Ausführungszeitraum: {{date:-610}} bis {{date:-400}}
+
+Die Leistungen (Neuerrichtung mit 260 Meldern, Aufschaltung zur Feuerwehr) wurden termingerecht
+und mängelfrei erbracht. Die Abnahme erfolgte ohne Vorbehalte. Wir empfehlen die Firma weiter.

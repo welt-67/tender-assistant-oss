@@ -1,0 +1,20 @@
+Unternehmensprofil und Stammdatenblatt
+{{c:name}}
+
+Anschrift: {{c:street}}, {{c:zip}} {{c:city}}
+Geschäftsführung: {{c:managingDirector}}
+Registergericht: {{c:registerCourt}}, {{c:registerNumber}}
+Umsatzsteuer-Identifikationsnummer: {{c:vatId}}
+Steuernummer: {{c:taxNumber}}
+Betriebsnummer: {{c:betriebsnummer}}
+Gegründet: {{c:founded}}
+Beschäftigte: {{c:employees}} (davon 4 Meister, 15 Elektroniker/Monteure, 4 Verwaltung)
+Ansprechpartnerin für Ausschreibungen: {{c:contactName}}, {{c:contactPhone}}, {{c:contactEmail}}
+
+Umsatz der letzten drei Geschäftsjahre (netto):
+Umsatz {{year:-3}}: 1.080.000 EUR
+Umsatz {{year:-2}}: 1.210.000 EUR
+Umsatz {{year:-1}}: 1.370.000 EUR
+
+Leistungen: Brandmeldeanlagen nach DIN 14675, Rauch- und Wärmeabzugsanlagen (Errichtung und Wartung),
+Sprachalarmanlagen, Feuerlöscher-Service. Keine Sprinkleranlagen.

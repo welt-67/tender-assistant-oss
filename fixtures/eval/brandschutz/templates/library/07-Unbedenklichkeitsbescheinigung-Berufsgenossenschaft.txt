@@ -1,0 +1,11 @@
+Berufsgenossenschaft Elektro Beispiel (fiktiv)
+Unbedenklichkeitsbescheinigung der Berufsgenossenschaft
+
+Mitgliedsnummer: {{c:bgMember}}
+Unternehmen: {{c:name}}, {{c:zip}} {{c:city}}
+
+Das Unternehmen ist bei uns versichert und hat seine Beiträge bis zum letzten Fälligkeitstermin entrichtet.
+
+Ausgestellt am: {{date:-45}}
+Gültig bis: {{date:+180}}
+Ausgestellt von: Berufsgenossenschaft Elektro Beispiel (fiktiv)

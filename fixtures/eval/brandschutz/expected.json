@@ -1,0 +1,144 @@
+{
+  "_comment": "Ground truth for the Musterfeld evaluation. {{...}} placeholders are resolved by scripts/eval/generate.py relative to the run date. Match rules: strings match if one contains the other (case, umlauts, spaces, dashes ignored); dates compare by day, or to the minute when the expected value has a time; numbers and booleans must be equal. 'critical' marks deadlines and mandatory criteria, the facts behind the 95 % recall goal.",
+  "alerts": {
+    "relevant": ["EVAL-BS-2027-001", "EVAL-BS-2027-002", "EVAL-BS-2027-003", "EVAL-BS-2027-004"],
+    "irrelevant": ["EVAL-BS-2027-005", "EVAL-BS-2027-006", "EVAL-BS-2027-007", "EVAL-BS-2026-008"]
+  },
+  "library": [
+    {"file": "01-Handwerksrolle-Eintragung", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "Handwerksrolle", "validFrom": "2009-04-14"}}]},
+    {"file": "02-Zertifikat-DIN14675-aktuell", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "DIN 14675", "validTo": "{{isodate:+765}}"}}]},
+    {"file": "03-Zertifikat-DIN14675-alt", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "DIN 14675", "validTo": "{{isodate:-330}}"}}]},
+    {"file": "04-VdS-Anerkennung-Errichter-BMA", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "VdS", "validTo": "{{isodate:+430}}"}}]},
+    {"file": "05-Unbedenklichkeitsbescheinigung-Finanzamt", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "Unbedenklichkeitsbescheinigung Finanzamt", "validTo": "{{isodate:+30}}"}}]},
+    {"file": "06-Unbedenklichkeitsbescheinigung-Krankenkasse", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "Unbedenklichkeitsbescheinigung Krankenkasse", "validTo": "{{isodate:+70}}"}}]},
+    {"file": "07-Unbedenklichkeitsbescheinigung-Berufsgenossenschaft", "category": "certificate",
+     "facts": [{"kind": "certificate", "match": {"type": "Unbedenklichkeitsbescheinigung Berufsgenossenschaft", "validTo": "{{isodate:+180}}"}}]},
+    {"file": "08-Versicherungsbestaetigung-Betriebshaftpflicht", "category": "insurance",
+     "facts": [{"kind": "insurance", "match": {"coverageCents": 500000000, "validTo": "{{isodate:+300}}"}}]},
+    {"file": "09-Handelsregisterauszug", "category": "other",
+     "facts": [{"kind": "company", "match": {"registerNumber": "{{c:registerNumber}}", "registerCourt": "{{c:registerCourt}}"}}]},
+    {"file": "10-Unternehmensprofil-Stammdaten", "category": "other",
+     "facts": [
+       {"kind": "company", "match": {"vatId": "{{c:vatId}}", "taxNumber": "{{c:taxNumber}}", "employees": 23}},
+       {"kind": "turnover", "match": {"year": "{{year:-3}}", "amountCents": 108000000}},
+       {"kind": "turnover", "match": {"year": "{{year:-2}}", "amountCents": 121000000}},
+       {"kind": "turnover", "match": {"year": "{{year:-1}}", "amountCents": 137000000}}]},
+    {"file": "11-Referenzschreiben-Grundschule-Muehlbach", "category": "reference",
+     "facts": [{"kind": "reference", "match": {"projectName": "Grundschule Am Mühlbach", "client": "Gemeinde Beispielfeld", "valueCents": 18640000, "finishedOn": "{{isodate:-400}}"}}]},
+    {"file": "12-Referenzschreiben-Seniorenzentrum", "category": "reference",
+     "facts": [{"kind": "reference", "match": {"projectName": "Sprachalarmanlage", "client": "Seniorenzentrum", "valueCents": 24150000, "finishedOn": "{{isodate:-700}}"}}]},
+    {"file": "13-Referenzschreiben-Sporthalle-RWA", "category": "reference",
+     "facts": [{"kind": "reference", "match": {"projectName": "Rauch- und Wärmeabzugsanlage", "client": "Stadt Musterhausen", "valueCents": 7830000, "finishedOn": "{{isodate:-900}}"}}]},
+    {"file": "14-Referenzschreiben-Verwaltungsgebaeude", "category": "reference",
+     "facts": [{"kind": "reference", "match": {"projectName": "Kreisverwaltung", "client": "Kreis Beispielland", "valueCents": 13200000, "finishedOn": "{{isodate:-2300}}"}}]},
+    {"file": "15-Angebot-BMA-Feuerwehrhaus", "category": "past_bid",
+     "facts": [{"kind": "past_bid", "match": {"title": "Feuerwehrhaus", "buyer": "Gemeinde Musterbach", "valueCents": 15240000, "submittedOn": "{{isodate:-250}}"}}]}
+  ],
+  "tenders": [
+    {"notice": "EVAL-BS-2027-001", "file": "Vergabeunterlagen", "format": "pdf",
+     "referenzliste": {"contains": ["Grundschule Am Mühlbach", "Sprachalarmanlage"], "excludes": ["Dreifachsporthalle", "Kreisverwaltung"],
+                       "why": "only fire alarm references of at least 100.000 EUR from the last 5 years"},
+     "facts": [
+       {"kind": "deadline_offer", "critical": true, "match": {"at": "{{iso:+35@11:00}}"}},
+       {"kind": "deadline_questions", "critical": true, "match": {"at": "{{iso:+25@12:00}}"}},
+       {"kind": "deadline_binding", "critical": true, "match": {"at": "{{isodate:+95}}"}},
+       {"kind": "execution_period", "match": {"from": "{{isodate:+80}}", "to": "{{isodate:+260}}"}},
+       {"kind": "submission_form", "match": {"mode": "electronic"}},
+       {"kind": "reference_requirement", "critical": true, "match": {"count": 3, "years": 5, "minValueCents": 10000000, "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "DIN 14675", "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Handwerksrolle", "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Unbedenklichkeitsbescheinigung Finanzamt", "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Unbedenklichkeitsbescheinigung Krankenkasse", "mandatory": true}},
+       {"kind": "certificate_requirement", "match": {"type": "PQ-VOB", "mandatory": false}},
+       {"kind": "insurance_requirement", "critical": true, "match": {"minCoverageCents": 300000000, "mandatory": true}},
+       {"kind": "turnover_requirement", "critical": true, "match": {"minAnnualCents": 50000000, "years": 3, "mandatory": true}},
+       {"kind": "required_form", "critical": true, "match": {"form": "eigenerklaerung"}},
+       {"kind": "required_form", "critical": true, "match": {"form": "referenzliste"}},
+       {"kind": "award_criterion", "match": {"name": "Preis", "weightPercent": 70}},
+       {"kind": "award_criterion", "match": {"name": "Technisches Konzept", "weightPercent": 30}},
+       {"kind": "contract_penalty", "match": {"perDayPercent": "0.2", "maxPercent": "5"}},
+       {"kind": "warranty", "match": {"years": 5}}
+     ],
+     "checklist": {
+       "overall": "gaps",
+       "items": [
+         {"key": "certificate:DIN 14675", "status": "ok", "why": "current certificate valid past the deadline; the expired one must be ignored"},
+         {"key": "certificate:Handwerksrolle", "status": "ok"},
+         {"key": "certificate:Unbedenklichkeitsbescheinigung Finanzamt", "status": "expiring", "why": "valid +30 days, deadline +35"},
+         {"key": "certificate:Unbedenklichkeitsbescheinigung Krankenkasse", "status": "ok"},
+         {"key": "certificate:PQ-VOB", "status": "missing", "why": "optional, firm has no PQ"},
+         {"key": "insurance", "status": "ok", "why": "5 Mio. >= 3 Mio."},
+         {"key": "turnover", "status": "ok"},
+         {"key": "reference", "status": "missing", "why": "only 2 of 4 references are >= 100.000 EUR and within 5 years"},
+         {"key": "form:eigenerklaerung", "status": "ok"},
+         {"key": "form:referenzliste", "status": "ok"}
+       ]
+     }},
+    {"notice": "EVAL-BS-2027-002", "file": "Vergabeunterlagen", "format": "docx",
+     "facts": [
+       {"kind": "deadline_offer", "critical": true, "match": {"at": "{{iso:+28@10:00}}"}},
+       {"kind": "deadline_questions", "critical": true, "match": {"at": "{{isodate:+18}}"}},
+       {"kind": "deadline_binding", "critical": true, "match": {"at": "{{isodate:+88}}"}},
+       {"kind": "execution_period", "match": {"from": "{{isodate:+60}}", "to": "{{isodate:+150}}"}},
+       {"kind": "submission_form", "match": {"mode": "electronic"}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "VdS", "mandatory": true}},
+       {"kind": "reference_requirement", "critical": true, "match": {"count": 2, "years": 3, "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Handwerksrolle", "mandatory": true}},
+       {"kind": "insurance_requirement", "critical": true, "match": {"minCoverageCents": 500000000, "mandatory": true}},
+       {"kind": "turnover_requirement", "critical": true, "match": {"minAnnualCents": 100000000, "years": 3, "mandatory": true}},
+       {"kind": "required_form", "critical": true, "match": {"form": "eigenerklaerung"}},
+       {"kind": "award_criterion", "match": {"name": "Preis", "weightPercent": 100}},
+       {"kind": "warranty", "match": {"years": 4}}
+     ],
+     "checklist": {
+       "overall": "gaps",
+       "items": [
+         {"key": "certificate:VdS", "status": "missing", "why": "the firm's VdS recognition covers fire alarm systems only, not sprinklers"},
+         {"key": "reference", "status": "missing", "why": "no sprinkler references at all"},
+         {"key": "certificate:Handwerksrolle", "status": "ok"},
+         {"key": "insurance", "status": "ok"},
+         {"key": "turnover", "status": "ok", "why": "1,08 / 1,21 / 1,37 Mio. >= 1 Mio."},
+         {"key": "form:eigenerklaerung", "status": "ok"}
+       ]
+     }},
+    {"notice": "EVAL-BS-2027-003", "file": "Vergabeunterlagen", "format": "pdf",
+     "referenzliste": {"contains": ["Dreifachsporthalle"], "excludes": ["Grundschule Am Mühlbach", "Kreisverwaltung"],
+                       "why": "only smoke vent (RWA) references from the last 3 years"},
+     "facts": [
+       {"kind": "deadline_offer", "critical": true, "match": {"at": "{{iso:+21@10:00}}"}, "note": "worded 'Schlusstermin für den Eingang der Angebote'"},
+       {"kind": "deadline_questions", "critical": true, "match": {"at": "{{isodate:+12}}"}, "note": "worded 'Fragen zum Verfahren ... bis spätestens'"},
+       {"kind": "deadline_binding", "critical": true, "match": {"at": "{{isodate:+81}}"}},
+       {"kind": "execution_period", "match": {"from": "{{isodate:+45}}", "to": "{{isodate:+775}}"}},
+       {"kind": "submission_form", "match": {"mode": "electronic"}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Unbedenklichkeitsbescheinigung Finanzamt", "mandatory": true}},
+       {"kind": "certificate_requirement", "critical": true, "match": {"type": "Handwerksrolle", "mandatory": true}},
+       {"kind": "insurance_requirement", "critical": true, "match": {"minCoverageCents": 200000000, "mandatory": true}},
+       {"kind": "reference_requirement", "critical": true, "match": {"count": 1, "years": 3, "mandatory": true}, "note": "worded 'mindestens eine Referenz'"},
+       {"kind": "required_form", "critical": true, "match": {"form": "eigenerklaerung"}},
+       {"kind": "award_criterion", "match": {"name": "Preis", "weightPercent": 60}},
+       {"kind": "award_criterion", "match": {"name": "Wartungskonzept", "weightPercent": 40}},
+       {"kind": "warranty", "match": {"years": 2}}
+     ],
+     "checklist": {
+       "overall": "ready",
+       "items": [
+         {"key": "certificate:Unbedenklichkeitsbescheinigung Finanzamt", "status": "ok", "why": "valid +30 days, deadline +21"},
+         {"key": "certificate:Handwerksrolle", "status": "ok"},
+         {"key": "insurance", "status": "ok"},
+         {"key": "reference", "status": "ok", "why": "RWA Sporthalle, about 2.5 years ago"},
+         {"key": "form:eigenerklaerung", "status": "ok"}
+       ]
+     }}
+  ],
+  "forms": {
+    "_comment": "No Stammdaten are typed in: every field must come from the company documents. mustContain is checked in the downloaded DOCX.",
+    "missingFieldsWithoutTyping": [],
+    "eigenerklaerungMustContain": ["{{c:name}}", "{{c:vatId}}", "{{c:registerNumber}}", "1.370.000,00 €"]
+  }
+}

@@ -1,0 +1,15 @@
+Zertifikat
+Fachfirma für Brandmeldeanlagen nach DIN 14675-1 und DIN 14675-2
+
+Zertifizierungsstelle: Zertifizierungsstelle Brandschutztechnik Beispielstadt e.V. (fiktiv)
+Zertifikat-Nr.: ZB-14675-2025-0815
+
+Inhaber: {{c:name}}, {{c:street}}, {{c:zip}} {{c:city}}
+
+Die Firma erfüllt die Anforderungen der DIN 14675 für die Phasen
+Konzept, Projektierung, Montage, Inbetriebsetzung, Abnahme und Instandhaltung von Brandmeldeanlagen.
+
+Gültig ab: {{date:-330}}
+Gültig bis: {{date:+765}}
+
+Die Gültigkeit setzt jährliche Überwachungsaudits voraus.

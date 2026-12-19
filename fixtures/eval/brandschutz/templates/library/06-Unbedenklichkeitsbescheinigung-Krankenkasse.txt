@@ -1,0 +1,12 @@
+Beispiel-Krankenkasse Rheinland (fiktiv)
+Unbedenklichkeitsbescheinigung der Krankenkasse (Sozialversicherungsbeiträge)
+
+Arbeitgeber: {{c:name}}, {{c:zip}} {{c:city}}
+Betriebsnummer: {{c:betriebsnummer}}
+
+Wir bestätigen, dass der Arbeitgeber die Gesamtsozialversicherungsbeiträge für die bei uns
+versicherten Beschäftigten bis einschließlich Vormonat ordnungsgemäß abgeführt hat.
+
+Ausgestellt am: {{date:-20}}
+Gültig bis: {{date:+70}}
+Ausgestellt von: Beispiel-Krankenkasse Rheinland (fiktiv)

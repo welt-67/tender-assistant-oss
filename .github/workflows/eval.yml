@@ -1,0 +1,55 @@
+name: eval
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: OpenAI model (empty = default from internal/llm/fromenv.go)
+        required: false
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+    env:
+      EVAL_DATABASE_URL: postgres://tender:tender@localhost:5432/tender_test?sslmode=disable
+      SIDECAR_URL: http://localhost:8001
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      LLM_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the secret is set
+        run: test -n "$OPENAI_API_KEY" || { echo "Add the repository secret OPENAI_API_KEY"; exit 1; }
+      - run: psql "postgres://postgres:postgres@localhost:5432/postgres" -f deploy/postgres/init.sql
+      - run: pip install -r sidecar/requirements-dev.txt
+      - name: Start the parser sidecar
+        run: |
+          cd sidecar && nohup uvicorn app.main:app --port 8001 > /tmp/sidecar.log 2>&1 &
+          for i in $(seq 30); do curl -sf http://localhost:8001/health && exit 0; sleep 1; done; cat /tmp/sidecar.log; exit 1
+      - run: python3 scripts/eval/generate.py
+      - run: go run ./cmd/evalflow -out build/eval/report
+      - name: Report in the job summary
+        if: always()
+        run: |
+          test -f build/eval/report/report.md || exit 0
+          cat build/eval/report/report.md >> "$GITHUB_STEP_SUMMARY"
+          cat build/eval/report/report.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: build/eval/report/

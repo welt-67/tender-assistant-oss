@@ -1,0 +1,143 @@
+# Dev-only credentials; never reuse them elsewhere.
+name: tender-assistant
+
+x-app: &app
+  build: .
+  image: tender-assistant:dev
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+  environment: &app-env
+    DATABASE_URL: postgres://tender:tender@postgres:5432/tender?sslmode=disable
+    SIDECAR_URL: http://sidecar:8001
+    SMTP_ADDR: mailpit:1025
+    APP_URL: http://localhost:8090
+    LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+    INGEST_SOURCES: ${INGEST_SOURCES:-fixtures}
+    FIXTURES_DIR: ${FIXTURES_DIR:-/app/fixtures/notices}
+    LLM_BASE_URL: ${LLM_BASE_URL:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    LLM_PRICE_IN_CENTS: ${LLM_PRICE_IN_CENTS:-}
+    LLM_PRICE_OUT_CENTS: ${LLM_PRICE_OUT_CENTS:-}
+    DECIDER_PROVIDER: ${DECIDER_PROVIDER:-}
+    DECIDER_MODEL: ${DECIDER_MODEL:-}
+    DECIDER_PRICE_IN_CENTS: ${DECIDER_PRICE_IN_CENTS:-}
+    OTEL_ENABLED: ${OTEL_ENABLED:-false}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://lgtm:4318
+    SOURCE_SECRET_KEY: ${SOURCE_SECRET_KEY:-}
+    SOURCE_SECRET_KEY_FILE: /data/files/.keys/source-secret.key
+    SOURCE_ALLOW_PRIVATE_HOSTS: ${SOURCE_ALLOW_PRIVATE_HOSTS:-true}
+  volumes:
+    - files:/data/files
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tender"]
+      interval: 3s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8081
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_PORT: "8080"
+    ports: ["8081:8080"]
+    volumes:
+      - ./deploy/keycloak:/opt/keycloak/data/import:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  sidecar:
+    build: ./sidecar
+    image: tender-assistant-sidecar:dev
+    restart: unless-stopped
+    ports: ["${SIDECAR_PORT:-8001}:8001"]
+    environment:
+      OTEL_ENABLED: ${OTEL_ENABLED:-false}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://lgtm:4318
+      OTEL_SERVICE_NAME: tender-sidecar
+
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      ROLES: api
+      SEED_DEMO: ${SEED_DEMO:-true}  # make eval-up turns the demo firm off
+      ADMIN_ENABLED: "true"
+      AUTH_MODE: ${AUTH_MODE:-dev}
+      OIDC_ISSUER: http://localhost:8081/realms/tender
+      OIDC_JWKS_URL: http://keycloak:8080/realms/tender/protocol/openid-connect/certs
+      WEB_KEYCLOAK_URL: http://localhost:8081
+      OTEL_SERVICE_NAME: tender-api
+    ports: ["8090:8090"]
+
+  worker:
+    <<: *app
+    depends_on:
+      api: { condition: service_healthy }
+      sidecar: { condition: service_started }
+    environment:
+      <<: *app-env
+      ROLES: worker
+      MIGRATE_ON_START: "false"
+      INGEST_INTERVAL: ${INGEST_INTERVAL:-1h}
+      DIGEST_HOUR: ${DIGEST_HOUR:-7}
+      OTEL_SERVICE_NAME: tender-worker
+    healthcheck:
+      disable: true
+
+  lgtm:
+    image: grafana/otel-lgtm:latest
+    profiles: [observability]
+    ports: ["3000:3000", "4317:4317", "4318:4318"]
+
+  s3:
+    image: versity/versitygw:latest
+    profiles: [sources]
+    command: ["--access", "tender", "--secret", "tender-local-only", "--port", ":7070", "posix", "/data"]
+    ports: ["7070:7070"]
+    volumes:
+      - ./dev/sources:/data/firma
+
+  samba:
+    build: { context: ./deploy/sources, dockerfile: samba.Dockerfile }
+    image: tender-assistant-samba:dev
+    profiles: [sources]
+    environment:
+      SMB_USER: tender
+      SMB_PASSWORD: tender
+    ports: ["4445:445"]
+    volumes:
+      - ./dev/sources:/shares/docs:ro
+
+  nfs:
+    build: { context: ./deploy/sources, dockerfile: nfs.Dockerfile }
+    image: tender-assistant-nfs:dev
+    profiles: [sources]
+    cap_add: [DAC_READ_SEARCH]
+    ports: ["2049:2049"]
+    volumes:
+      - ./dev/sources:/seed:ro
+      - nfs-export:/export
+
+volumes:
+  pgdata:
+  files:
+  nfs-export:

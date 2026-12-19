@@ -1,0 +1,12 @@
+{{c:finanzamt}}
+Bescheinigung in Steuersachen (Unbedenklichkeitsbescheinigung)
+
+Steuernummer: {{c:taxNumber}}
+Unternehmen: {{c:name}}, {{c:street}}, {{c:zip}} {{c:city}}
+
+Das Finanzamt bescheinigt auf Antrag, dass das oben genannte Unternehmen seinen steuerlichen
+Verpflichtungen bisher nachgekommen ist und keine Steuerrückstände bestehen.
+
+Ausgestellt am: {{date:-60}}
+Gültig bis: {{date:+30}}
+Ausgestellt von: {{c:finanzamt}}

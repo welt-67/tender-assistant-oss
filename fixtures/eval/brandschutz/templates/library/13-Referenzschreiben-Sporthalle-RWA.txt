@@ -1,0 +1,11 @@
+Stadt Musterhausen (fiktiv) – Hochbauamt
+Referenzschreiben
+
+Auftraggeber: Stadt Musterhausen (fiktiv)
+Bauvorhaben: Rauch- und Wärmeabzugsanlage Dreifachsporthalle Nord
+Gewerk: Rauchabzugsanlage (RWA)
+Auftragssumme: 78.300 EUR netto
+Ausführungszeitraum: {{date:-1000}} bis {{date:-900}}
+
+Lieferung und Montage von 18 RWA-Geräten mit Steuerzentrale, Inbetriebnahme und Einweisung.
+Die Leistung wurde vertragsgemäß erbracht.

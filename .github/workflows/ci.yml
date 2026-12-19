@@ -1,0 +1,54 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://tender:tender@localhost:5432/tender_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Create non-superuser app role (row-level security applies to it)
+        run: psql "postgres://postgres:postgres@localhost:5432/postgres" -f deploy/postgres/init.sql
+      - run: go build ./...
+      - run: go vet ./...
+      - name: Generated server code is up to date
+        run: |
+          go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen -config internal/api/cfg.yaml api/openapi.yaml
+          git diff --exit-code internal/api/oapi.gen.go
+      - run: go test -p 1 -count=1 ./...
+  sidecar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r sidecar/requirements-dev.txt
+      - run: cd sidecar && python -m pytest -q
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd web && npm ci
+      - run: cd web && npm test
+      - run: cd web && npx tsc --noEmit
+      - name: Generated client types are up to date
+        run: cd web && npm run generate && git diff --exit-code src/api/schema.d.ts
+      - run: cd web && EXPO_OFFLINE=1 npx expo export --platform web

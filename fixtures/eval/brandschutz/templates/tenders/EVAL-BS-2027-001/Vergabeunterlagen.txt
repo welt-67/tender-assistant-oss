@@ -1,0 +1,34 @@
+Stadt Beispielstadt (fiktiv) – Zentrale Vergabestelle
+Vergabeunterlagen – Aufforderung zur Abgabe eines Angebots
+Vergabenummer: EVAL-BS-2027-001
+Maßnahme: Neubau Gesamtschule Beispielstadt-Ost – Brandmeldeanlage nach DIN 14675
+Verfahrensart: Öffentliche Ausschreibung nach VOB/A
+
+1. Fristen
+Angebotsfrist: {{datetime:+35@11:00}}
+Bieterfragen sind bis zum {{datetime:+25@12:00}} über die Vergabeplattform zu stellen.
+Bindefrist: {{date:+95}}
+Ausführung: Beginn {{date:+80}}, Fertigstellung {{date:+260}}
+
+2. Form der Angebote
+Die Angebote sind elektronisch in Textform über die Vergabeplattform einzureichen.
+Ansprechpartner: Herr Probst, Zentrale Vergabestelle, vergabe@beispielstadt.example
+3. Eignung – mit dem Angebot vorzulegende Nachweise
+Der Bieter hat mindestens drei vergleichbare Referenzen über Brandmeldeanlagen aus den letzten fünf Jahren mit einem Auftragswert von jeweils mindestens 100.000 EUR netto nachzuweisen.
+Nachweis der Zertifizierung als Fachfirma nach DIN 14675 (gültig mindestens bis zum Ablauf der Angebotsfrist).
+Nachweis der Eintragung in die Handwerksrolle.
+Unbedenklichkeitsbescheinigung des Finanzamtes, nicht älter als zwölf Monate.
+Unbedenklichkeitsbescheinigung der Krankenkasse über die Zahlung der Sozialversicherungsbeiträge, nicht älter als drei Monate.
+Nachweis einer Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens 3.000.000 EUR für Personen- und Sachschäden.
+Mindestumsatz von 500.000 EUR netto pro Jahr in den letzten drei Geschäftsjahren.
+Die Präqualifikation (PQ-VOB) kann die Einzelnachweise ersetzen.
+4. Formblätter
+Die Eigenerklärung zur Eignung (Formblatt 124) ist dem Angebot beizufügen.
+Die Referenzliste ist auf dem beigefügten Formblatt einzureichen.
+
+5. Wertung
+Zuschlagskriterien: Preis 70 %, Technisches Konzept 30 %
+6. Vertragsbedingungen
+Vertragsstrafe: 0,2 % der Auftragssumme je Werktag Verzug, höchstens 5 %.
+Mängelansprüche: Die Verjährungsfrist beträgt 5 Jahre ab Abnahme.
+Es gelten die VOB/B und die Zusätzlichen Vertragsbedingungen der Stadt Beispielstadt (fiktiv).
